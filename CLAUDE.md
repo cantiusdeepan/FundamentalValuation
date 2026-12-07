@@ -29,7 +29,11 @@ engine implements it and reproduces his value to the cent.
   diluted shares.
 - **Leases are debt:** add lease liabilities to debt, to market D/E (beta)
   and to the debt weight; add lease liabilities x pre-tax cost of debt back
-  to operating income. Count signed leases that have not started yet too.
+  to operating income. Count signed leases that have not started yet too:
+  Inputs AZ (undiscounted future payments, FACT), BA:BB (years until they
+  start and average term, OPINION) and BC (present value at the pre-tax cost
+  of debt). BC counts in debt, D/E and the bridge, with no add-back to
+  operating income (no cost in the trailing numbers yet).
 - **Equity stakes** (OpenAI, Anthropic, SpaceX and the like) are valued
   outside the cash flows and added in the bridge.
 
