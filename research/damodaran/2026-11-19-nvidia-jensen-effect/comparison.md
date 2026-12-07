@@ -17,23 +17,23 @@ Written 6 Dec 2026. The same table, with live links, is Step 10 of the "NVDA Dam
 | Return on capital after year 10 | 12% | 12% | 20% |
 | Debt deducted | $486.4bn, incl. $446.5bn PV of own and partner commitments | same | $45.1bn (debt, leases, minority interests, expected guarantee loss) |
 | Cash and stakes added | $107.7bn | same | $162.5bn |
-| **Value per share** | **$199.49** | **$190.57** | **$207.03** |
+| **Value per share** | **$199.49** | **$190.57** | **$211.35** |
 
 ## Bridge from his $199.49 to our base
 
-`bridge_to_our_model.py` rebuilds both models; it reproduces his value at $199.54. Each step changes one input, and the order of the steps changes how the total splits between them.
+`method_comparison.py` rebuilds both models with his mechanics, which every stock in the workbook now uses; it reproduces his value at $199.54. Each step changes one group of inputs, and the order of the steps changes how the total splits between them. (`bridge_to_our_model.py` is the earlier bridge, built before we adopted his mechanics.)
 
 | Step | Value | Change |
 |---|---|---|
 | Damodaran, Jensen as CEO (rebuilt) | $199.54 | |
-| Commitments not counted as debt | $217.70 | +$18.16 |
-| Q3 balance sheet (cash, stakes, Anthropic placement) | $221.23 | +$3.53 |
-| Risk-free 4.74% and tax 16.5% | $217.98 | -$3.26 |
-| Cost of capital 11.03% to 8.89% | $207.22 | -$10.76 |
-| Growth 70% then 6% on the Q3 base | $167.30 | -$39.92 |
-| Margin 66% to 55% | $181.82 | +$14.52 |
-| Sales-to-capital 2.0/2.5, no lag | $181.79 | -$0.03 |
-| Return on capital after year 10: 20% | $207.18 | +$25.39 |
+| Commitments not counted as debt (5% expected loss on partner guarantee) | $217.65 | +$18.11 |
+| Q3 balance sheet (cash, stakes, Anthropic placement) | $221.12 | +$3.47 |
+| Risk-free 4.74% and tax 16.5% | $217.86 | -$3.26 |
+| Cost of capital 11.03% to 8.89% | $207.07 | -$10.79 |
+| Growth 70% then 6% on the Q3 base | $167.17 | -$39.91 |
+| Margin 66% to 55% | $182.11 | +$14.94 |
+| Sales-to-capital 2.0, then 2.5 | $185.97 | +$3.87 |
+| Return on capital after year 10: 20% | $211.35 | +$25.38 |
 
 ## What we changed after reading his model
 
@@ -42,4 +42,26 @@ Written 6 Dec 2026. The same table, with live links, is Step 10 of the "NVDA Dam
 - **Not adopted, NVIDIA's own purchase commitments as debt** ($322.5bn present value): in our model these are future cost of goods, already inside the operating margin. Adopting this would cut our base by about $13 a share.
 - **Not adopted, his 9.79% cost of capital:** it would add about $10 a share to our base.
 
-Result: our bear moved from $71.75 to $67.59, our base from $207.14 to $207.03, and our weighted value from $185.26 to $183.74. NVIDIA's Dashboard signal stays at Buy.
+Result at the time: our bear moved from $71.75 to $67.59, our base from $207.14 to $207.03, and our weighted value from $185.26 to $183.74.
+
+## Adopting his mechanics for every stock (6 Dec 2026)
+
+After this comparison we moved the whole workbook to his exact mechanics, keeping our conventions (three weighted scenarios, bottom-up beta, implied ERP, risk-free = 10-year Treasury minus the US default spread, terminal beta 1.0, explicit terminal ROIC, diluted shares). The "Method comparison (NVDA)" tab explains each difference and marks each parameter FACT or OPINION.
+
+On our NVDA base inputs, step by step from our original mechanics (`method_comparison.py`, view 2):
+
+| Step | Value | Change |
+|---|---|---|
+| Our original mechanics | $225.04 | |
+| Margin: next-year margin, converging to the target by year 5 | $221.03 | -$4.01 |
+| Tax moves from effective to marginal over years 6-10 | $204.85 | -$16.18 |
+| Reinvestment one year ahead of growth | $208.74 | +$3.89 |
+| Sales-to-capital 2.5 in years 6-10 | $209.17 | +$0.42 |
+| Leases as debt, lease interest added back to operating income | $208.99 | -$0.18 |
+| Equity stakes valued outside the cash flows | $211.67 | +$2.68 |
+| Minority interests deducted | $211.61 | -$0.06 |
+| Expected loss on the OpenAI lease guarantee | $211.35 | -$0.26 |
+
+Now: NVDA bear $71.40, base $211.35, bull $337.80; weighted (35/45/20) $187.66; blended buy threshold $185.02. The Dashboard signal stays at Buy.
+
+Still not adopted: R&D capitalisation, NVIDIA's own purchase commitments as debt (would take our base to $193.14) and his 9.79% cost of capital (would take it to $221.79).

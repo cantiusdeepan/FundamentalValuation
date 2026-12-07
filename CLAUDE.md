@@ -1,0 +1,80 @@
+# Valuation approach (standard from 6 Dec 2026)
+
+Use this approach for every new valuation and every update, in the
+"Tech Value Buy Ladder" Google Sheet (tabs Inputs, DCF, Methods, the
+"<TICKER> Damodaran" deep-dive tabs) and in any code in this repo.
+
+## DCF mechanics: Damodaran's exact method
+
+Taken from his NvidiaJensenEffect.xlsx (19 Nov 2026). The
+`research/damodaran/2026-11-19-nvidia-jensen-effect/method_comparison.py`
+engine implements it and reproduces his value to the cent.
+
+- **Revenue:** growth set year by year for years 1-5; years 6-10 fade
+  linearly to terminal growth = risk-free rate. Year 11 = year 10 x (1 + g).
+- **Margin:** year 1 = next-year margin; then
+  `m_t = target + (m1 - target) x (cy - t) / cy` until the convergence year
+  `cy` (default 5), target afterwards.
+- **Tax:** effective rate in years 1-5, linear to the marginal rate by
+  year 10, marginal in the terminal year. Losses are not taxed.
+- **Reinvestment:** `(Rev_{t+1} - Rev_t) / sales-to-capital` (one-year lag),
+  with one sales-to-capital ratio for years 1-5 and one for years 6-10.
+- **Cost of capital:** flat in years 1-5, linear to the terminal WACC by
+  year 10.
+- **Terminal value:** `Rev_11 x target margin x (1 - marginal tax)
+  x (1 - g / ROIC) / (WACC_T - g)`. Blank ROIC means ROIC = terminal WACC.
+- **Failure:** operating value = `PV x (1 - p) + PV x p x proceeds`.
+- **Equity bridge:** operating value + cash + equity stakes - debt - lease
+  liabilities - minority interests and preferred - options, divided by
+  diluted shares.
+- **Leases are debt:** add lease liabilities to debt, to market D/E (beta)
+  and to the debt weight; add lease liabilities x pre-tax cost of debt back
+  to operating income. Count signed leases that have not started yet too.
+- **Equity stakes** (OpenAI, Anthropic, SpaceX and the like) are valued
+  outside the cash flows and added in the bridge.
+
+## The user's conventions (keep these)
+
+- Three scenarios (bear, base, bull) with weights, not one story.
+- Bottom-up beta: industry unlevered beta from Damodaran's dataset,
+  relevered with market D/E (incl. leases). Terminal beta 1.0.
+- Risk-free = 10-year Treasury minus the US default spread.
+- Damodaran's implied ERP for the month.
+- Cost of equity = Rf + beta x ERP + (lambda, or beta) x country risk premium.
+- Pre-tax cost of debt = Rf + 2/3 x country default spread + company spread.
+- Explicit terminal ROIC per scenario.
+- Diluted share count.
+- Methods tab blend: Damodaran 50%, the other five methods share the rest.
+
+Not adopted from Damodaran: R&D capitalisation, counting a company's own
+purchase commitments as debt, and his single WACC from industry averages.
+
+## Facts vs opinions (colour code)
+
+- **Green fill = FACT:** from filings or market data (risk-free rate, ERP,
+  revenue, operating income, cash, debt, leases, minority interests, share
+  count, tax rates, industry beta for the chosen industry). Refresh after
+  each report; never change one to make a story work. Give each a source
+  note; start the note with "Estimate" if it is approximate.
+- **Yellow fill = OPINION:** the user's judgement, which can differ from
+  Damodaran's (growth, next-year and target margin, convergence year,
+  sales-to-capital, terminal ROIC, scenario weights, industry choice,
+  synthetic rating/company spread, lambda, failure chance and proceeds,
+  stake valuations, method weights).
+- White = calculated. Font: blue = typed, black = formula, green = link.
+
+## Deep dives
+
+A "<TICKER> Damodaran" tab follows the NVDA/GOOG layout: Step 2 operating
+data (leases), Step 3 cost of capital, Step 4 story inputs per scenario,
+projections, Step 6 balance-sheet bridge, Step 7 value, Step 8 sensitivity.
+The ticker's three DCF rows then link to the tab (inputs C:P, results
+CH:CO). Normalise cash for money owed to customers (for example deferred
+merchant bookings and traveller prepayments at an online travel agency):
+it is operating float, not excess cash.
+
+## Housekeeping
+
+- Before publishing anything to this public repo, confirm third-party
+  content (for example Damodaran's spreadsheets and posts) with the user.
+- Verify every sheet change against an independent Python engine.
