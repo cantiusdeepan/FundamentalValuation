@@ -103,6 +103,6 @@ it is operating float, not excess cash.
 
 ## Housekeeping
 
-- Before publishing anything to this public repo, confirm third-party
-  content (for example Damodaran's spreadsheets and posts) with the user.
+- The repo is private (confirmed 7 Dec 2026). Damodaran's spreadsheets and
+  posts are kept in it, next to the analysis that uses them.
 - Verify every sheet change against an independent Python engine.
