@@ -199,11 +199,11 @@ conservative story).
 ## Tracker (7 Dec 2026)
 
 INTC was dropped (quality v2 score 29) and its rows now hold INTU. NFLX,
-GDDY, AMS (Amadeus) and ACN were added as Inputs/Methods/Quality rows
+RMD, AMS (Amadeus) and ACN were added as Inputs/Methods/Quality rows
 29-32 and DCF rows 77-88, picked from Intrinsiqq screens by combined
-quality and value rank. GDDY replaced ADSK (overvalued) the same day: it
-had the best combined quality and value rank of the runners-up. Others to
-consider next: RMD, EXPE, FICO, ZTS, TEL. Saved Intrinsiqq data (trial) lives in research/quality/data/
+quality and value rank. Row 30 went ADSK (overvalued) -> GDDY -> RMD the
+same day: the user wanted a non-tech name, and RMD had the best quality of
+the non-tech runners-up. Others to consider next: EXPE, ZTS, FICO, TEL. Saved Intrinsiqq data (trial) lives in research/quality/data/
 (excluded), with a candidate list in watchlist_candidates.csv.
 
 ## Housekeeping
