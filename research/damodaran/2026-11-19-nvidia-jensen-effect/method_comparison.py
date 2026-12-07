@@ -11,6 +11,12 @@ original "Tech Value Buy Ladder" DCF and Damodaran's NvidiaJensenEffect.xlsx
   View 3 (Section C): with the new mechanics, Damodaran's inputs changed
           one group at a time into our base inputs.
 
+Credit: the method and Damodaran's inputs are Aswath Damodaran's, from
+"The Cost of Human Frailty: Nvidia's Jensen Huang Test!" (Musings on
+Markets, 19 Nov 2026) and the spreadsheet linked from it:
+https://aswathdamodaran.blogspot.com/2026/11/the-cost-of-human-frailty-nvidias.html
+This file is our independent re-implementation, not his code.
+
 Units: $bn and bn shares; output is value per share in $.
 Run: python method_comparison.py
 """

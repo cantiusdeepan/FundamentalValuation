@@ -6,7 +6,9 @@ Use this approach for every new valuation and every update, in the
 
 ## DCF mechanics: Damodaran's exact method
 
-Taken from his NvidiaJensenEffect.xlsx (19 Nov 2026). The
+Credit: Aswath Damodaran, [The Cost of Human Frailty: Nvidia's Jensen Huang
+Test!](https://aswathdamodaran.blogspot.com/2026/11/the-cost-of-human-frailty-nvidias.html) (*Musings on
+Markets*, 19 Nov 2026), and the NvidiaJensenEffect.xlsx linked from it. The
 `research/damodaran/2026-11-19-nvidia-jensen-effect/method_comparison.py`
 engine implements it and reproduces his value to the cent.
 
@@ -125,6 +127,8 @@ it is operating float, not excess cash.
 
 ## Housekeeping
 
-- The repo is private (confirmed 7 Dec 2026). Damodaran's spreadsheets and
-  posts are kept in it, next to the analysis that uses them.
+- The repo is public. Keep third-party content (Damodaran's spreadsheets and
+  post text) out of it: keep it locally, listed in `.git/info/exclude`. Credit
+  the author and link to the source in the repo instead. Confirm any other
+  third-party content with the user before publishing it.
 - Verify every sheet change against an independent Python engine.

@@ -1,5 +1,10 @@
 # Damodaran's NVIDIA model (19 Nov 2026) vs our "NVDA Damodaran" tab
 
+Credit: the method and every Damodaran figure below come from Aswath Damodaran,
+[The Cost of Human Frailty: Nvidia's Jensen Huang Test!](https://aswathdamodaran.blogspot.com/2026/11/the-cost-of-human-frailty-nvidias.html)
+(*Musings on Markets*, 19 Nov 2026), and the spreadsheet linked from it. See
+`README.md`.
+
 Written 6 Dec 2026. The same table, with live links, is Step 10 of the "NVDA Damodaran" tab in the Tech Value Buy Ladder Google Sheet.
 
 ## Inputs side by side

@@ -1,3 +1,7 @@
+# Walk Aswath Damodaran's NVIDIA value (19 Nov 2026) to our NVDA tab, step by step.
+# Credit: method and his inputs from "The Cost of Human Frailty: Nvidia's Jensen
+# Huang Test!" (Musings on Markets), https://aswathdamodaran.blogspot.com/2026/11/the-cost-of-human-frailty-nvidias.html
+# Our independent re-implementation, not his code.
 def engine(p):
     rev0=p['rev0']; rf=p['rf']; gT=rf
     w1,wT=p['w1'],p['wT']
