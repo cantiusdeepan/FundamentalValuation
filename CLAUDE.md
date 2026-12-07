@@ -223,6 +223,15 @@ risk-free 4.74%); deferred revenue treated as owed to customers), AMS cautious l
 sales-to-capital 1.0/1.5/2.0, terminal ROIC 10/14/18%; reported in EUR and
 converted to USD at the rate in the Inputs F29 note; no customer float).
 
+Rows without a deep dive follow the same slightly cautious stance (cautious
+pass, 7 Dec 2026, the user's go-ahead; reasons in each base row's J note):
+base target margin at or below today's margin (AMD 22% is the one exception:
+its 18% GAAP margin is depressed by Xilinx amortisation), base growth below
+the analyst consensus, AMZN sales-to-capital 1.0/1.2/1.5 for its AI build,
+CPRT year-1 growth 5%. TSM, ASML, AMZN, AVGO, AMD, COST, ISRG, CPRT, RACE
+and RMD were trimmed; MSFT, META, AAPL, V, MA, MCO, ORLY and BRK.B were
+already cautious.
+
 ## Tracker (7 Dec 2026)
 
 INTC was dropped (quality v2 score 29), then INTU, ADBE and ACN at the
