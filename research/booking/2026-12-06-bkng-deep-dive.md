@@ -59,8 +59,35 @@ to 1e-6 in all three scenarios.
 - **Capital returns.** Booking returned $10.5bn against $7.8bn of free cash
   flow in the first nine months of 2026.
 
+## AI agents (Reddit comments, 7 Dec 2026)
+
+Two comments: one says the agentic version that has shipped puts Booking
+under the agent as the rail; the other says Meta Muse-style apps could take
+over the model.
+
+- **What has shipped.** Google began rolling out hotel booking in AI Mode in
+  the US on 27 Aug 2026. Its ten partners are Booking.com, Expedia, Priceline,
+  Hotels.com, Trip.com, Marriott, Hilton, IHG, Choice and Wyndham. The partner
+  is merchant of record and handles changes and support. Meta's Muse launched
+  in the US on 8 Sep 2026; its hotel bookings (live since Nov 2026) run through
+  Expedia as merchant of record.
+- **What it means.** So far the agents sit in front of the online travel
+  agents, not around them. Booking keeps the payment, the float and the
+  customer-service cost. Its traffic cost moves from search ads to agent
+  placement.
+- **The open question.** No commission terms for AI Mode have been
+  published. The hotel chains in the launch group get the same direct path.
+- **How the model prices it.** The risk hits margins before volumes. The bear
+  case (margin 27% instead of 34%, growth of 1% a year in years 2-5) is the
+  agent-takes-the-traveller story: $114.03, about 24% below $150.50. It has a
+  30% weight.
+- **Stress test.** To test it harder, raise the bear weight on the tab's
+  Step 4 (Booking only) or on Assumptions B47:B49 (every stock).
+
 ## Sources
 
 The 2025 10-K, the Q3 2026 10-Q and release, and the Q4 2025 and Q3 2026
 calls, all read through search summaries; SEC and company sites could not be
-opened from the session. Check them against the filings.
+opened from the session. Check them against the filings. Agent launches:
+Skift and PhocusWire coverage of Google AI Mode hotel booking (27 Aug 2026)
+and Meta Muse (8 Sep and 9 Nov 2026).

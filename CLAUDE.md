@@ -44,7 +44,35 @@ engine implements it and reproduces his value to the cent.
 - Pre-tax cost of debt = Rf + 2/3 x country default spread + company spread.
 - Explicit terminal ROIC per scenario.
 - Diluted share count.
-- Methods tab blend: Damodaran 50%, the other five methods share the rest.
+- Methods tab blend: the Damodaran weight is set on Assumptions B26
+  (W_Damodaran, 60% at 7 Dec 2026); the other five methods share the rest.
+
+## Settings shared by every stock (Assumptions tab)
+
+Any opinion that applies to every stock lives on the Assumptions tab as a
+named range, and the DCF rows and deep-dive tabs link to it. Never type one
+of these into a stock's row; a stock that differs gets a typed override with
+a note (NVDA keeps scenario weights of 35/45/20).
+
+- Scenario weights: WeightBear, WeightBase, WeightBull (B47:B49).
+- ConvergenceYear (B51), FailureProb (B52), FailureProceeds (B53).
+- TerminalGrowth (B54), linked to RiskFree.
+
+## Dashboard signal
+
+The signal compares the price with the **blended** levels from the Methods
+tab (Dashboard D = blended buy, E = blended strong buy), with bands from
+Assumptions:
+
+- Strong buy: price <= blended strong buy.
+- Buy: price <= blended buy.
+- Accumulate: up to blended buy x (1 + AccumulateBand, B36).
+- Wait / hold: up to blended buy x (1 + HoldBand, B37).
+- Overvalued: up to blended buy x (1 + VeryOvervalued, B38).
+- Otherwise Very overvalued.
+
+LadderPosition (B35) only places the Suggested buy column; it does not drive
+the signal.
 
 Not adopted from Damodaran: R&D capitalisation, counting a company's own
 purchase commitments as debt, and his single WACC from industry averages.
