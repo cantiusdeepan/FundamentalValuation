@@ -25,8 +25,8 @@ Weights and bands mirror Assumptions rows 56-104 of the workbook (OPINION).
 """
 import json, os, sys
 
-W = dict(intr=.40, roic=.10, gpa=.10, lvl=.04, trd=.03, stb=.03,
-         nd=.05, cov=.05, f=.05, moat=.15)
+W = dict(intr=.40, roic=.15, gpa=.05, lvl=.04, trd=.03, stb=.03,
+         nd=.05, cov=.05, f=.10, moat=.10)   # Assumptions B57:B66
 MIN_FACT_CHECKS = 5
 BANDS = {
     "roic": ([.15, .10, .05, 0], [100, 80, 60, 30, 0]),

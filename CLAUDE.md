@@ -95,7 +95,7 @@ Forward-EPS methods (from 7 Dec 2026):
   core EPS (AMD, AVGO, NVDA, INTC); the cap keeps that gap out.
 - Buffett / Munger fair value = forward EPS used x a P/E linked to the
   quality v2 score (Methods AE): BuffettPE (B18, 12x) at a score of 50 or
-  less, rising in a straight line to BuffettPE100 (B107, 24x) at 100. "A
+  less, rising in a straight line to BuffettPE100 (B107, 20x; the user's choice, 7 Dec 2026) at 100. "A
   wonderful company at a fair price": Berkshire paid about 20-30x trailing
   earnings for Alphabet in 2025-26.
 - Lynch fair value = forward EPS used x growth (%) x LynchPEGBuy.
@@ -117,7 +117,7 @@ Signal, with bands from Assumptions measured from the blended buy:
 LadderPosition (B35) only places the Suggested buy column; it does not drive
 the signal.
 
-The Dashboard and Dashboard EUR are one table each (rows 6-29, one row per
+The Dashboard and Dashboard EUR are one table each (rows 6-33, one row per
 company, filter on row 5) so the user can sort and filter. Keep them flat: no
 section header rows. A new company is a new row at the bottom; widen the
 filter and conditional formats with it. The top-8 count sits in row 3.
@@ -130,18 +130,18 @@ the top-8 rule). Weights and bands are OPINION settings on Assumptions rows
 
 - Intrinsiqq business quality score, 40%. Use the Intrinsiqq connector
   (get_stock_overview).
-- ROIC minus our cost of capital, 10%. ROIC excludes construction in
+- ROIC minus our cost of capital, 15%. ROIC excludes construction in
   progress (assets not yet in service, Quality BP:BQ), so a build phase
   does not count against it; the same rule applies to every stock.
-- Gross profit / total assets (Novy-Marx 2013), 10%.
+- Gross profit / total assets (Novy-Marx 2013), 5%.
 - Durability, 10% in total, from five annual operating margins:
   - level, 4%;
   - trend, 3%;
   - worst / average, 3%.
 - Net debt incl. leases / operating income, 5%.
 - Interest coverage, 5%.
-- Piotroski F-score, 5%.
-- Moat and management (Inputs X, AA), 15%.
+- Piotroski F-score, 10%.
+- Moat and management (Inputs X, AA), 10%.
 
 How missing data is handled:
 
@@ -183,6 +183,21 @@ The ticker's three DCF rows then link to the tab (inputs C:P, results
 CH:CO). Normalise cash for money owed to customers (for example deferred
 merchant bookings and traveller prepayments at an online travel agency):
 it is operating float, not excess cash.
+
+
+Deep-dive tabs exist for GOOG, NVDA, BKNG, RYAAY and RMS. Story caution:
+BKNG cautious (agentic-AI disintermediation), RYAAY moderately cautious
+(cyclical, fuel and Boeing risk), RMS cautious (priced far above a
+conservative story).
+
+## Tracker (7 Dec 2026)
+
+INTC was dropped (quality v2 score 29) and its rows now hold INTU. NFLX,
+ADSK, AMS (Amadeus) and ACN were added as Inputs/Methods/Quality rows
+29-32 and DCF rows 77-88, picked from Intrinsiqq screens by combined
+quality and value rank. Runners-up to consider next: RMD, EXPE, GDDY, ZTS,
+TEL, FICO. Saved Intrinsiqq data (trial) lives in research/quality/data/
+(excluded), with a candidate list in watchlist_candidates.csv.
 
 ## Housekeeping
 
