@@ -101,6 +101,45 @@ Signal, with bands from Assumptions measured from the blended buy:
 LadderPosition (B35) only places the Suggested buy column; it does not drive
 the signal.
 
+The Dashboard and Dashboard EUR are one table each (rows 6-29, one row per
+company, filter on row 5) so the user can sort and filter. Keep them flat: no
+section header rows. A new company is a new row at the bottom; widen the
+filter and conditional formats with it. The top-8 count sits in row 3.
+
+## Quality score v2 (Quality tab, from 7 Dec 2026)
+
+A 0-100 score shown next to the old /20 score (Inputs AB, which still drives
+the top-8 rule). Weights and bands are OPINION settings on Assumptions rows
+56-104:
+
+- Intrinsiqq business quality score, 40%. Use the Intrinsiqq connector
+  (get_stock_overview).
+- ROIC minus our cost of capital, 10%.
+- Gross profit / total assets (Novy-Marx 2013), 10%.
+- Durability, 10% in total, from five annual operating margins:
+  - level, 4%;
+  - trend, 3%;
+  - worst / average, 3%.
+- Net debt incl. leases / operating income, 5%.
+- Interest coverage, 5%.
+- Piotroski F-score, 5%.
+- Moat and management (Inputs X, AA), 15%.
+
+How missing data is handled:
+
+- A check without data drops out and the other weights scale up.
+- With fewer than 5 fact checks, the score shows n/a.
+
+Intrinsiqq data rules:
+
+- Credit "Powered by Intrinsiqq MCP".
+- Name the fiscal year.
+- Present the figures as information, not investment advice.
+- Keep the raw Intrinsiqq data out of the public repo, in
+  research/quality/data/, which is excluded.
+
+Verify with `research/quality/quality_v2.py`.
+
 ## Facts vs opinions (colour code)
 
 - **Green fill = FACT:** from filings or market data (risk-free rate, ERP,
