@@ -122,6 +122,12 @@ company, filter on row 5) so the user can sort and filter. Keep them flat: no
 section header rows. A new company is a new row at the bottom; widen the
 filter and conditional formats with it. The top-8 count sits in row 3.
 
+Default order: the filter sorts on "Sort order" (Dashboard V, EUR W): signal
+rank (Dashboard U, EUR V: 1 Strong buy ... 6 Very overvalued), then higher
+quality v2 first. Each Dashboard EUR row looks up its Dashboard row by ticker
+(column A links to Inputs), so the two tables sort independently. The sort
+formulas use rows 6-33: widen them with a new company.
+
 ## Quality score v2 (Quality tab, from 7 Dec 2026)
 
 A 0-100 score shown next to the old /20 score (Inputs AB, which still drives
@@ -193,10 +199,11 @@ conservative story).
 ## Tracker (7 Dec 2026)
 
 INTC was dropped (quality v2 score 29) and its rows now hold INTU. NFLX,
-ADSK, AMS (Amadeus) and ACN were added as Inputs/Methods/Quality rows
+GDDY, AMS (Amadeus) and ACN were added as Inputs/Methods/Quality rows
 29-32 and DCF rows 77-88, picked from Intrinsiqq screens by combined
-quality and value rank. Runners-up to consider next: RMD, EXPE, GDDY, ZTS,
-TEL, FICO. Saved Intrinsiqq data (trial) lives in research/quality/data/
+quality and value rank. GDDY replaced ADSK (overvalued) the same day: it
+had the best combined quality and value rank of the runners-up. Others to
+consider next: RMD, EXPE, FICO, ZTS, TEL. Saved Intrinsiqq data (trial) lives in research/quality/data/
 (excluded), with a candidate list in watchlist_candidates.csv.
 
 ## Housekeeping

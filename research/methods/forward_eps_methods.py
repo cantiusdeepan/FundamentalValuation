@@ -1,6 +1,6 @@
 # Independent check of the Methods tab forward-EPS methods (Buffett / Munger quality-linked P/E, Lynch on capped
 # forward EPS) and the blended fair value. Inputs are the sheet values read on 7 Dec 2026; rerun with fresh
-# values after a change. Data refreshed 7 Dec 2026 after adding INTU (in place of INTC), NFLX, ADSK, AMS and ACN. Method weights: Assumptions B26:B31 (70% Damodaran at 7 Dec 2026).
+# values after a change. Data refreshed 7 Dec 2026 after adding INTU (in place of INTC), NFLX, ADSK, AMS and ACN; GDDY replaced ADSK the same day. Method weights: Assumptions B26:B31 (70% Damodaran at 7 Dec 2026).
 # ticker: E core EPS, F fwd EPS, J growth, B dcf, M graham, S greenblatt, U marks, q quality | sheet O, Q, W
 D = """TSM 14.53 22.75 0.2 263.49484 297.72255 292.68770 263.49484 93.15000 329.61014 348.72000 278.99332
 MSFT 18.04 20.08 0.14 408.23145 369.64314 362.01284 408.23145 76.76667 326.95595 281.12000 387.79015
@@ -27,7 +27,7 @@ ORLY 3.26 3.67 0.1 76.15708 66.79804 66.26677 76.15708 67.52778 53.08874 35.8600
 BKNG 10.29 12.56 0.12 177.66759 210.84412 199.90184 177.66759 84.68421 202.25417 138.29760 181.04225
 RYAAY 3.94 3.72 0.07 54.74978 63.73529 72.50921 54.74978 79.55556 62.23147 26.04000 55.01947
 NFLX 3.46 3.76 0.15 89.69787 70.89608 58.97999 89.69787 88.77778 68.44871 56.40000 83.13717
-ADSK 8.8 14.24 0.12 244.41849 180.31373 151.98668 244.41849 86.78889 176.28661 118.27200 222.11504
+GDDY 7.27 9.27 0.12 205.78512 148.96373 152.18811 205.78512 75.34444 130.72714 97.70880 185.54993
 AMS 3.28 4.22 0.1 70.03745 67.20784 68.07468 70.03745 72.15205 56.08393 36.08000 66.26378
 ACN 13.56 15.95 0.08 274.72048 238.85098 306.23247 274.72048 77.81667 240.91672 117.15840 259.97250"""
 PE50, PE100, PEG = 12, 20, 1.0   # Assumptions B18, B107 (20x since 7 Dec 2026), LynchPEGBuy
