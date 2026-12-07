@@ -78,6 +78,16 @@ Assumptions:
 LadderPosition (B35) only places the Suggested buy column; it does not drive
 the signal.
 
+Margin of safety counts once. Each discipline's buy price on Methods is its
+fair value with no margin of safety (Marks / Klarman's buy price is the DCF
+fair value, since their discipline is the margin of safety itself), so the
+blended buy threshold is the blended fair value. Each strong buy price applies
+that discipline's margin of safety once (Damodaran's from the base case,
+because the weighted value already carries the bear case). Never stack one
+margin of safety on another. Buffett / Munger's buy price is a fixed forward
+P/E (Assumptions B18), the user's opinion; it is stricter than fair value for
+most of these companies.
+
 Not adopted from Damodaran: R&D capitalisation, counting a company's own
 purchase commitments as debt, and his single WACC from industry averages.
 
