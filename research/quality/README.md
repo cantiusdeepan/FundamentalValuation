@@ -9,7 +9,7 @@ shows both.
 | Part | Check | Weight | Source |
 |---|---|---|---|
 | Business quality | Intrinsiqq quality score (0-100) | 40% | [Intrinsiqq](https://intrinsiqq.com/methodology), from filings |
-| Profitability | ROIC minus our cost of capital (DCF base, years 1-5) | 10% | Intrinsiqq ROIC; workbook |
+| Profitability | ROIC excl. construction in progress, minus our cost of capital (DCF base, years 1-5) | 10% | Intrinsiqq ROIC; 10-K property notes; workbook |
 | Profitability | Gross profit / total assets | 10% | Novy-Marx (2013) |
 | Durability | 5-year average operating margin | 4% | filings |
 | Durability | Margin trend: latest minus 5-year average | 3% | filings |
@@ -29,6 +29,15 @@ The safety part follows the safety leg of AQR's Quality Minus Junk. Payout
 (share count) is already in Intrinsiqq's score.
 
 ## Rules
+
+- **ROIC excludes construction in progress.** Data centres and fabs that
+  are not yet in service carry no return yet, so they come out of invested
+  capital. Invested capital is implied from Intrinsiqq's ROIC (NOPAT / ROIC,
+  with NOPAT = TTM operating income x (1 - tax)), then reduced by
+  construction in progress from the latest 10-K. Effect at 7 Dec 2026:
+  Amazon 8.9% -> 9.6% (54 -> 57), Meta 21.8% -> 25.4% (84 -> 86). Microsoft
+  and TSMC show no separate line in the sources found, so they are not
+  adjusted yet; asset-light companies are left out as immaterial.
 
 - **Bands:** each check scores through five bands (best first).
 - **Missing data:** a check without data is left out, and the other weights

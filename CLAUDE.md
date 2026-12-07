@@ -114,7 +114,9 @@ the top-8 rule). Weights and bands are OPINION settings on Assumptions rows
 
 - Intrinsiqq business quality score, 40%. Use the Intrinsiqq connector
   (get_stock_overview).
-- ROIC minus our cost of capital, 10%.
+- ROIC minus our cost of capital, 10%. ROIC excludes construction in
+  progress (assets not yet in service, Quality BP:BQ), so a build phase
+  does not count against it; the same rule applies to every stock.
 - Gross profit / total assets (Novy-Marx 2013), 10%.
 - Durability, 10% in total, from five annual operating margins:
   - level, 4%;

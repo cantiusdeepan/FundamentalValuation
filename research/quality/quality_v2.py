@@ -20,6 +20,7 @@ References for the checks:
   growth, safety, payout.
 - MSCI Quality Indexes methodology: ROE, debt to equity, earnings variability.
 
+ROIC excludes construction in progress (Quality BP:BQ).
 Weights and bands mirror Assumptions rows 56-104 of the workbook (OPINION).
 """
 import json, os, sys
@@ -48,6 +49,17 @@ def ge(x, key):
 def le(x, key):
     th, pts = BANDS[key]
     return next((p for t, p in zip(th, pts) if x <= t), pts[-1])
+
+
+def roic_ex_cip(roic, op_income, tax, cip):
+    """ROIC with construction in progress (assets not yet in service) taken
+    out of invested capital. Invested capital is implied from the reported
+    ROIC: NOPAT / ROIC, with NOPAT = TTM operating income x (1 - tax)."""
+    nopat = op_income * (1 - tax)
+    if not cip or nopat <= 0:
+        return roic
+    ic = nopat / roic
+    return roic if ic - cip <= 0 else nopat / (ic - cip)
 
 
 def fscore(b, i, cfo, drop_ltd=False):
@@ -81,7 +93,9 @@ def score(t, d, bal, inc, cfo, sheet):
     if x["q"] is not None:
         p["intr"] = x["q"]
     if x["roic"] is not None and t not in NOT_MEANINGFUL_ROIC:
-        p["roic"] = ge(x["roic"] - wacc, "roic")
+        p["roic"] = ge(roic_ex_cip(x["roic"], G, sheet["tax_inputs_I"][t],
+                                   sheet["construction_in_progress_bn"].get(t))
+                       - wacc, "roic")
     if t in bal and inc[t][0][1] is not None:
         p["gpa"] = ge(inc[t][0][1] / bal[t][0][0], "gpa")
     if x["om"]:
