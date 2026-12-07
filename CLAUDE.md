@@ -206,8 +206,8 @@ BKNG cautious (agentic-AI disintermediation), RYAAY moderately cautious
 conservative story), NFLX very cautious (the user's own story, 7 Dec 2026:
 growth 4-11%, target margin 24% / 26% / 30% (all below today's 31%),
 sales-to-capital 1.0-1.4 in years 1-5 and 0.9-1.3 in years 6-10, terminal
-ROIC 10-20%, terminal growth typed per scenario (base 4%, bull 3%, bear
-blank = risk-free); deferred revenue treated as owed to customers).
+ROIC 10-20%, terminal growth per scenario (bear 3%, base 4%, bull blank =
+risk-free 4.74%); deferred revenue treated as owed to customers).
 
 ## Tracker (7 Dec 2026)
 
