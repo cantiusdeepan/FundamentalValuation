@@ -9,15 +9,15 @@ shows both.
 | Part | Check | Weight | Source |
 |---|---|---|---|
 | Business quality | Intrinsiqq quality score (0-100) | 40% | [Intrinsiqq](https://intrinsiqq.com/methodology), from filings |
-| Profitability | ROIC excl. construction in progress, minus our cost of capital (DCF base, years 1-5) | 10% | Intrinsiqq ROIC; 10-K property notes; workbook |
-| Profitability | Gross profit / total assets | 10% | Novy-Marx (2013) |
+| Profitability | ROIC excl. construction in progress, minus our cost of capital (DCF base, years 1-5) | 15% | Intrinsiqq ROIC; 10-K property notes; workbook |
+| Profitability | Gross profit / total assets | 5% | Novy-Marx (2013) |
 | Durability | 5-year average operating margin | 4% | filings |
 | Durability | Margin trend: latest minus 5-year average | 3% | filings |
 | Durability | Stability: worst / average margin | 3% | MSCI Quality (earnings variability) |
 | Safety | Net debt incl. leases / operating income | 5% | workbook Inputs |
 | Safety | Interest coverage | 5% | workbook Inputs |
-| Safety | Piotroski F-score, scaled to 9 if a check lacks data | 5% | Piotroski (2000) |
-| Moat and management | Average of your two 1-5 judgements x 20 | 15% | OPINION |
+| Safety | Piotroski F-score, scaled to 9 if a check lacks data | 10% | Piotroski (2000) |
+| Moat and management | Average of your two 1-5 judgements x 20 | 10% | OPINION |
 
 ### Why Intrinsiqq gets 40%, not 50%
 

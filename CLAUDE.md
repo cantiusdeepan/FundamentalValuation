@@ -215,6 +215,28 @@ same day: the user wanted a non-tech name, and RMD had the best quality of
 the non-tech runners-up. Others to consider next: EXPE, ZTS, FICO, TEL. Saved Intrinsiqq data (trial) lives in research/quality/data/
 (excluded), with a candidate list in watchlist_candidates.csv.
 
+## Working in this project (Claude Code)
+
+The workbook is the Google Sheet "Tech Value Buy Ladder" (find it with Drive
+search; edit it with the Google Sheets connector). Facts come from SEC
+filings and the Intrinsiqq connector. Project skills in `.claude/skills/`:
+
+- `verify-sheet`: check the sheet against the Python engines (run after
+  every sheet change).
+- `add-company`: add or swap a stock across every tab.
+- `quarterly-refresh`: update facts after a report, or the monthly market
+  inputs.
+- `deep-dive`: build a `<TICKER> Damodaran` tab and link the DCF rows.
+- `screen-candidates`: Intrinsiqq screens for new quality-and-value names.
+
+Engines and tools: `research/quality/quality_v2.py` (quality v2),
+`research/methods/forward_eps_methods.py` (forward-EPS methods and blend),
+`research/dcf/dcf_check.py` (a stock's three DCF rows), and
+`research/tools/sec_facts.py` (TTM and balance-sheet facts from SEC XBRL,
+generic User-Agent). Keep inputs that contain third-party data in scratch
+folders or `research/quality/data/` (excluded), never in the repo.
+`.claude/settings.json` pre-approves these read-only checks and reads.
+
 ## Housekeeping
 
 - The repo is public. Keep third-party content (Damodaran's spreadsheets and
