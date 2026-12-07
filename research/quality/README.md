@@ -34,7 +34,11 @@ The safety part follows the safety leg of AQR's Quality Minus Junk. Payout
 - **Missing data:** a check without data is left out, and the other weights
   scale up.
 - **Minimum data:** with fewer than 5 of the 9 fact checks, the score shows
-  n/a. Ryanair is n/a because Intrinsiqq does not cover it.
+  n/a.
+- **Ryanair:** Intrinsiqq does not cover it, so its Intrinsiqq-style score
+  (74) is an estimate. Intrinsiqq's six published checks are applied by hand
+  to Ryanair's FY23-FY26 20-F figures, with the partial-credit grades read
+  from Intrinsiqq's own sub-scores for COST, ISRG and AMZN. Its v2 score is 77.
 - **No debt:** debt below 1% of operating income scores full coverage points.
 - **Debt without interest:** debt with no reported interest expense (Apple)
   leaves coverage out.

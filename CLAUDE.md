@@ -129,6 +129,8 @@ How missing data is handled:
 
 - A check without data drops out and the other weights scale up.
 - With fewer than 5 fact checks, the score shows n/a.
+- A stock that Intrinsiqq does not cover (Ryanair) gets Intrinsiqq's six
+  checks applied by hand from its filings. Mark the result "Estimate".
 
 Intrinsiqq data rules:
 
