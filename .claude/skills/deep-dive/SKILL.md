@@ -24,7 +24,7 @@ merchant bookings, customer deposits): operating float is not excess cash.
 
 Ask how cautious the user wants the story if they have not said. Existing
 calibration: BKNG cautious (AI-agent disintermediation), RYAAY moderately
-cautious, RMS cautious. Explain each yellow input in a note.
+cautious, RMS cautious, NFLX very cautious. Explain each yellow input in a note.
 
 ## Link and verify
 

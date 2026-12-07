@@ -200,10 +200,12 @@ merchant bookings and traveller prepayments at an online travel agency):
 it is operating float, not excess cash.
 
 
-Deep-dive tabs exist for GOOG, NVDA, BKNG, RYAAY and RMS. Story caution:
+Deep-dive tabs exist for GOOG, NVDA, BKNG, RYAAY, RMS and NFLX. Story caution:
 BKNG cautious (agentic-AI disintermediation), RYAAY moderately cautious
 (cyclical, fuel and Boeing risk), RMS cautious (priced far above a
-conservative story).
+conservative story), NFLX very cautious (the user's request, 7 Dec 2026:
+growth 4-11%, target margin 24-35%, sales-to-capital 1.0-1.5, terminal ROIC
+10-20%; deferred revenue treated as owed to customers).
 
 ## Tracker (7 Dec 2026)
 
