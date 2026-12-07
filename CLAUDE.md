@@ -54,6 +54,9 @@ engine implements it and reproduces his value to the cent.
 - Methods tab blend: the Damodaran weight is set on Assumptions B26
   (W_Damodaran, 60% at 7 Dec 2026); the other five methods share the rest.
 
+Not adopted from Damodaran: R&D capitalisation, counting a company's own
+purchase commitments as debt, and his single WACC from industry averages.
+
 ## Settings shared by every stock (Assumptions tab)
 
 Any opinion that applies to every stock lives on the Assumptions tab as a
@@ -67,11 +70,25 @@ a note (NVDA keeps scenario weights of 35/45/20).
 
 ## Dashboard signal
 
-The signal compares the price with the **blended** levels from the Methods
-tab (Dashboard D = blended buy, E = blended strong buy), with bands from
-Assumptions:
+Each method on the Methods tab gives a fair value with no safety margin
+(Marks / Klarman's is the DCF fair value, since their discipline is the
+margin of safety itself). Methods W = blended fair value (weights on
+Assumptions rows 26-31). The safety margins are settings on Assumptions,
+applied once to the blended fair value:
 
-- Strong buy: price <= blended strong buy.
+- Blended buy (Methods X, Dashboard D) = fair value x (1 - MOS_FairBuy, B39).
+- Strong buy (Methods Y, Dashboard E) = fair value x (1 - MOS_FairStrong,
+  B40); the buy margin is used if B40 is lower.
+
+Each method's own strong-buy rule (B14, B15, B17, B19, B21, B22) stays on
+Methods for reference only and does not feed the signal. Never stack one
+safety margin on another. Buffett / Munger's fair value is a fixed forward
+P/E (B18), the user's opinion; it is stricter than fair value for most of
+these companies.
+
+Signal, with bands from Assumptions measured from the blended buy:
+
+- Strong buy: price <= strong buy.
 - Buy: price <= blended buy.
 - Accumulate: up to blended buy x (1 + AccumulateBand, B36).
 - Wait / hold: up to blended buy x (1 + HoldBand, B37).
@@ -80,19 +97,6 @@ Assumptions:
 
 LadderPosition (B35) only places the Suggested buy column; it does not drive
 the signal.
-
-Margin of safety counts once. Each discipline's buy price on Methods is its
-fair value with no margin of safety (Marks / Klarman's buy price is the DCF
-fair value, since their discipline is the margin of safety itself), so the
-blended buy threshold is the blended fair value. Each strong buy price applies
-that discipline's margin of safety once (Damodaran's from the base case,
-because the weighted value already carries the bear case). Never stack one
-margin of safety on another. Buffett / Munger's buy price is a fixed forward
-P/E (Assumptions B18), the user's opinion; it is stricter than fair value for
-most of these companies.
-
-Not adopted from Damodaran: R&D capitalisation, counting a company's own
-purchase commitments as debt, and his single WACC from industry averages.
 
 ## Facts vs opinions (colour code)
 
@@ -105,7 +109,7 @@ purchase commitments as debt, and his single WACC from industry averages.
   Damodaran's (growth, next-year and target margin, convergence year,
   sales-to-capital, terminal ROIC, scenario weights, industry choice,
   synthetic rating/company spread, lambda, failure chance and proceeds,
-  stake valuations, method weights).
+  stake valuations, method weights, safety margins and signal bands).
 - White = calculated. Font: blue = typed, black = formula, green = link.
 
 ## Deep dives
