@@ -46,7 +46,7 @@ link to Assumptions (never type them in a row).
 - New stock: copy the last row on Inputs, Methods and Quality; copy the last
   three DCF rows; insert a row inside the Dashboard and Dashboard EUR tables
   (above the last row) so filters and colour rules widen, point column A at
-  the new Inputs row, and widen the rows 6-33 ranges in the Sort order
+  the new Inputs row, and widen the rows 6-31 ranges (rows 6 to the last company) in the Sort order
   formulas (Dashboard V, EUR W) and the top-8 count.
 - Update notes on Inputs F (sources), Q (spread), AI (industry), and Quality
   AK; update Read me (tracker list) and the Tracker section of CLAUDE.md.
