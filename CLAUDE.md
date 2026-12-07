@@ -79,9 +79,9 @@ margin of safety itself). Methods W = blended fair value (weights on
 Assumptions rows 26-31). The safety margins are settings on Assumptions,
 applied once to the blended fair value:
 
-- Blended buy, the bargain price (Methods X, Dashboard D) = fair value x
+- Blended buy, the bargain price (Methods X, Dashboard E 'My buy price') = fair value x
   (1 - MOS_FairBuy, B39; 10% at 7 Dec 2026).
-- Strong buy (Methods Y, Dashboard E) = fair value x (1 - MOS_FairStrong,
+- Strong buy (Methods Y, Dashboard F 'My strong-buy price') = fair value x (1 - MOS_FairStrong,
   B40; 30% at 7 Dec 2026); the buy margin is used if B40 is lower.
 
 Each method's own strong-buy rule (B14, B15, B17, B19, B21, B22) stays on
@@ -117,6 +117,13 @@ Signal, with bands from Assumptions measured from the blended buy:
 LadderPosition (B35) only places the Suggested buy column; it does not drive
 the signal.
 
+Dashboard layout (7 Dec 2026, made readable for sharing): A ticker, B company,
+C deep dive done, D current price, E my buy price, F my strong-buy price,
+G signal, H price vs my buy price, I lowest fair value, then method values
+(J-P), context (Q-T) and sort columns (U-V). Dashboard EUR is the same with the
+IBKR listing in C, so everything from D shifts one column right (price E,
+buy F, strong buy G, signal H; rank V, sort W, euro price source X).
+
 The Dashboard and Dashboard EUR are one table each (rows 6-30, one row per
 company, filter on row 5) so the user can sort and filter. Keep them flat: no
 section header rows. A new company is a new row at the bottom; widen the
@@ -128,7 +135,7 @@ quality v2 first, then deep dive done first (a tie-breaker on equal quality).
 "Deep dive done" (Dashboard C, EUR D; the user's choice, 7 Dec 2026, in place
 of "In top 8") is Yes when a "<TICKER> Damodaran" tab exists
 (ISREF(INDIRECT(...))). The top-8 selection stays on Inputs D and still feeds
-the count in Dashboard H3. Each Dashboard EUR row looks up its Dashboard row by ticker
+the count in Dashboard G3. Each Dashboard EUR row looks up its Dashboard row by ticker
 (column A links to Inputs), so the two tables sort independently. The sort
 formulas use rows 6-30: widen them with a new company.
 

@@ -47,7 +47,7 @@ link to Assumptions (never type them in a row).
   three DCF rows; insert a row inside the Dashboard and Dashboard EUR tables
   (above the last row) so filters and colour rules widen, point column A at
   the new Inputs row, and widen the rows 6-30 ranges (rows 6 to the last company) in the Sort order
-  formulas (Dashboard V, EUR W) and the top-8 count (Dashboard H3). Dashboard C / EUR D
+  formulas (Dashboard V, EUR W) and the top-8 count (Dashboard G3). Dashboard C / EUR D
   (Deep dive done) fill in automatically.
 - Update notes on Inputs F (sources), Q (spread), AI (industry), and Quality
   AK; update Read me (tracker list) and the Tracker section of CLAUDE.md.
