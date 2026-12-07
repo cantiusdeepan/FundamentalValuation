@@ -54,7 +54,8 @@ engine implements it and reproduces his value to the cent.
 - Explicit terminal ROIC per scenario.
 - Diluted share count.
 - Methods tab blend: the Damodaran weight is set on Assumptions B26
-  (W_Damodaran, 60% at 7 Dec 2026); the other five methods share the rest.
+  (W_Damodaran, 70% at 7 Dec 2026); the other five methods share the rest
+  in the ratio on Assumptions D27:D31.
 
 Not adopted from Damodaran: R&D capitalisation, counting a company's own
 purchase commitments as debt, and his single WACC from industry averages.
@@ -85,9 +86,24 @@ applied once to the blended fair value:
 
 Each method's own strong-buy rule (B14, B15, B17, B19, B21, B22) stays on
 Methods for reference only and does not feed the signal. Never stack one
-safety margin on another. Buffett / Munger's fair value is a fixed forward
-P/E (B18), the user's opinion; it is stricter than fair value for most of
-these companies.
+safety margin on another.
+
+Forward-EPS methods (from 7 Dec 2026):
+
+- Forward EPS used (Methods AD) = the lower of forward EPS and core EPS x
+  (1 + growth). The forward consensus is non-GAAP and can sit far above
+  core EPS (AMD, AVGO, NVDA, INTC); the cap keeps that gap out.
+- Buffett / Munger fair value = forward EPS used x a P/E linked to the
+  quality v2 score (Methods AE): BuffettPE (B18, 12x) at a score of 50 or
+  less, rising in a straight line to BuffettPE100 (B107, 24x) at 100. "A
+  wonderful company at a fair price": Berkshire paid about 20-30x trailing
+  earnings for Alphabet in 2025-26.
+- Lynch fair value = forward EPS used x growth (%) x LynchPEGBuy.
+- Graham keeps the plain formula with core EPS and its 10% growth cap
+  (GrahamGrowthCap, B16; the user's conservative choice). Do not tie the cap
+  to rates or inflation: the 4.4 / Aaa-yield term already adjusts for both.
+
+Verify with `research/methods/forward_eps_methods.py`.
 
 Signal, with bands from Assumptions measured from the blended buy:
 
