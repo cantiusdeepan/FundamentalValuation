@@ -235,7 +235,6 @@ Engines and tools: `research/quality/quality_v2.py` (quality v2),
 `research/tools/sec_facts.py` (TTM and balance-sheet facts from SEC XBRL,
 generic User-Agent). Keep inputs that contain third-party data in scratch
 folders or `research/quality/data/` (excluded), never in the repo.
-`.claude/settings.json` pre-approves these read-only checks and reads.
 
 ## Housekeeping
 
