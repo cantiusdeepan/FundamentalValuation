@@ -124,7 +124,11 @@ filter and conditional formats with it. The top-8 count sits in row 3.
 
 Default order: the filter sorts on "Sort order" (Dashboard V, EUR W): signal
 rank (Dashboard U, EUR V: 1 Strong buy ... 6 Very overvalued), then higher
-quality v2 first. Each Dashboard EUR row looks up its Dashboard row by ticker
+quality v2 first, then deep dive done first (a tie-breaker on equal quality).
+"Deep dive done" (Dashboard C, EUR D; the user's choice, 7 Dec 2026, in place
+of "In top 8") is Yes when a "<TICKER> Damodaran" tab exists
+(ISREF(INDIRECT(...))). The top-8 selection stays on Inputs D and still feeds
+the count in Dashboard H3. Each Dashboard EUR row looks up its Dashboard row by ticker
 (column A links to Inputs), so the two tables sort independently. The sort
 formulas use rows 6-31: widen them with a new company.
 
