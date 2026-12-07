@@ -76,9 +76,10 @@ margin of safety itself). Methods W = blended fair value (weights on
 Assumptions rows 26-31). The safety margins are settings on Assumptions,
 applied once to the blended fair value:
 
-- Blended buy (Methods X, Dashboard D) = fair value x (1 - MOS_FairBuy, B39).
+- Blended buy, the bargain price (Methods X, Dashboard D) = fair value x
+  (1 - MOS_FairBuy, B39; 10% at 7 Dec 2026).
 - Strong buy (Methods Y, Dashboard E) = fair value x (1 - MOS_FairStrong,
-  B40); the buy margin is used if B40 is lower.
+  B40; 30% at 7 Dec 2026); the buy margin is used if B40 is lower.
 
 Each method's own strong-buy rule (B14, B15, B17, B19, B21, B22) stays on
 Methods for reference only and does not feed the signal. Never stack one
