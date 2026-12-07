@@ -128,6 +128,15 @@ quality v2 first. Each Dashboard EUR row looks up its Dashboard row by ticker
 (column A links to Inputs), so the two tables sort independently. The sort
 formulas use rows 6-33: widen them with a new company.
 
+Dashboard EUR prices are live quotes of the euro listing, never converted
+US prices: Inputs BD holds the Google Finance symbol (ETR: = Xetra = IBKR
+IBIS for most; home markets for ASML, RMS, RACE, AMS; FRA:TSFA; Ryanair
+ETR:RY4C) and BE the euro shares per tracked share (2 for the RYAAY ADR).
+Only a stock with no euro quote falls back to USD x UsdToEur, flagged in
+EUR column X. Fair values and thresholds are the USD figures x UsdToEur;
+the EUR signal is worked out from the euro price. A new company needs its
+BD:BE cells.
+
 ## Quality score v2 (Quality tab, from 7 Dec 2026)
 
 A 0-100 score shown next to the old /20 score (Inputs AB, which still drives
