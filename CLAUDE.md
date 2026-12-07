@@ -32,8 +32,11 @@ engine implements it and reproduces his value to the cent.
   to operating income. Count signed leases that have not started yet too:
   Inputs AZ (undiscounted future payments, FACT), BA:BB (years until they
   start and average term, OPINION) and BC (present value at the pre-tax cost
-  of debt). BC counts in debt, D/E and the bridge, with no add-back to
-  operating income (no cost in the trailing numbers yet).
+  of debt). BC is deducted in the equity bridge only: it is NOT counted in
+  the debt weight, market D/E or beta (the user's choice, 7 Dec 2026:
+  leases that do not fund the business yet should not lower the cost of
+  capital), and nothing is added back to operating income (no cost in the
+  trailing numbers yet). Deep-dive tabs do the same (GOOG: D48 excludes D31).
 - **Equity stakes** (OpenAI, Anthropic, SpaceX and the like) are valued
   outside the cash flows and added in the bridge.
 
