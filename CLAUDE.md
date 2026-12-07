@@ -117,7 +117,7 @@ Signal, with bands from Assumptions measured from the blended buy:
 LadderPosition (B35) only places the Suggested buy column; it does not drive
 the signal.
 
-The Dashboard and Dashboard EUR are one table each (rows 6-31, one row per
+The Dashboard and Dashboard EUR are one table each (rows 6-30, one row per
 company, filter on row 5) so the user can sort and filter. Keep them flat: no
 section header rows. A new company is a new row at the bottom; widen the
 filter and conditional formats with it. The top-8 count sits in row 3.
@@ -130,7 +130,7 @@ of "In top 8") is Yes when a "<TICKER> Damodaran" tab exists
 (ISREF(INDIRECT(...))). The top-8 selection stays on Inputs D and still feeds
 the count in Dashboard H3. Each Dashboard EUR row looks up its Dashboard row by ticker
 (column A links to Inputs), so the two tables sort independently. The sort
-formulas use rows 6-31: widen them with a new company.
+formulas use rows 6-30: widen them with a new company.
 
 Dashboard EUR prices are live quotes of the euro listing, never converted
 US prices: Inputs BD holds the Google Finance symbol (ETR: = Xetra = IBKR
@@ -215,11 +215,11 @@ risk-free 4.74%); deferred revenue treated as owed to customers).
 
 ## Tracker (7 Dec 2026)
 
-INTC was dropped (quality v2 score 29), then INTU and ADBE at the user's
-request (not interested in them). NFLX, RMD, AMS (Amadeus) and ACN were
-added (now Inputs/Methods/Quality rows 27-30, DCF rows 71-82), picked from
-Intrinsiqq screens by combined quality and value rank. The tracker holds 26
-companies; the dashboards use rows 6-31. Row 30 went ADSK (overvalued) -> GDDY -> RMD the
+INTC was dropped (quality v2 score 29), then INTU, ADBE and ACN at the
+user's request (not interested in them). NFLX, RMD and AMS (Amadeus) were
+added (now Inputs/Methods/Quality rows 27-29, DCF rows 71-79), picked from
+Intrinsiqq screens by combined quality and value rank. The tracker holds 25
+companies; the dashboards use rows 6-30. The RMD row went ADSK (overvalued) -> GDDY -> RMD the
 same day: the user wanted a non-tech name, and RMD had the best quality of
 the non-tech runners-up. Others to consider next: EXPE, ZTS, FICO, TEL.
 Saved Intrinsiqq data (trial) lives in research/quality/data/
