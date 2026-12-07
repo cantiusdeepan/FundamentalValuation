@@ -24,7 +24,9 @@ merchant bookings, customer deposits): operating float is not excess cash.
 
 Ask how cautious the user wants the story if they have not said. Existing
 calibration: BKNG cautious (AI-agent disintermediation), RYAAY moderately
-cautious, RMS cautious, NFLX very cautious. Explain each yellow input in a note.
+cautious, RMS cautious, NFLX very cautious, AMS cautious
+(like BKNG). After duplicating a tab, also repoint its price cell (B35) to
+Inputs U of the new row: the copied GOOGLEFINANCE symbol does not follow. Explain each yellow input in a note.
 
 ## Link and verify
 
