@@ -124,7 +124,7 @@ G signal, H price vs my buy price, I lowest fair value, then method values
 IBKR listing in C, so everything from D shifts one column right (price E,
 buy F, strong buy G, signal H; rank V, sort W, euro price source X).
 
-The Dashboard and Dashboard EUR are one table each (rows 6-30, one row per
+The Dashboard and Dashboard EUR are one table each (rows 6-32, one row per
 company, filter on row 5) so the user can sort and filter. Keep them flat: no
 section header rows. A new company is a new row at the bottom; widen the
 filter and conditional formats with it. The top-8 count sits in row 3.
@@ -137,7 +137,7 @@ of "In top 8") is Yes when a "<TICKER> Damodaran" tab exists
 (ISREF(INDIRECT(...))). The top-8 selection stays on Inputs D and still feeds
 the count in Dashboard G3. Each Dashboard EUR row looks up its Dashboard row by ticker
 (column A links to Inputs), so the two tables sort independently. The sort
-formulas use rows 6-30: widen them with a new company.
+formulas use rows 6-32: widen them with a new company.
 
 Dashboard EUR prices are live quotes of the euro listing, never converted
 US prices: Inputs BD holds the Google Finance symbol (ETR: = Xetra = IBKR
@@ -186,6 +186,37 @@ Intrinsiqq data rules:
 
 Verify with `research/quality/quality_v2.py`.
 
+The Quality tab's filter must span the whole row (A:BT). Until 8 Dec 2026 it
+covered only A:AK, so a sort by score separated the scores from their
+statement facts (AM:BT) and the F-score and gross-profitability checks ran on
+another company's figures. Never sort part of a row.
+
+Banks and lenders (NU; Assumptions rows 110-121) use a bank scorecard with
+the same weights: ROE minus cost of equity (value creation), return on assets
+(gross profitability slot), net margins (durability), equity / total assets
+(net-debt slot); interest coverage and the F-score drop out. Quality F holds
+ROE, G the cost of equity from the Bank valuation tab, BR book equity.
+
+## Banks (from 8 Dec 2026)
+
+A bank's debt and deposits are raw material, so the firm DCF does not fit.
+Value it on the "Bank valuation" tab, an equity model in Damodaran's style:
+net income = ROE x book equity at the start of the year; book equity grows
+at a rate set for years 1-5 (loan growth at a steady capital ratio), fading
+to terminal growth by year 10; ROE moves from today's to the target by the
+convergence year; FCFE = net income - growth in book equity; cost of equity
+= Rf + beta x ERP + lambda x CRP, flat in years 1-5, linear to the terminal
+(beta 1.0) by year 10; terminal value = NI_11 x (1 - g / terminal ROE) /
+(Ke_T - g). The bank's DCF rows keep only A:C and CN (linked to the tab).
+On Inputs: G = net income (interest is operating), J = K = 0, AJ = the
+industry's equity beta used as is. Verify with
+`research/banks/bank_equity_check.py`.
+
+A lender inside a non-bank (MELI's Mercado Pago credit book): when the
+funding cost sits in cost of revenue, treat that funding as an operating
+liability (only corporate debt counts as debt), and net customer balances
+out of cash.
+
 ## Facts vs opinions (colour code)
 
 - **Green fill = FACT:** from filings or market data (risk-free rate, ERP,
@@ -230,15 +261,21 @@ its 18% GAAP margin is depressed by Xilinx amortisation), base growth below
 the analyst consensus, AMZN sales-to-capital 1.0/1.2/1.5 for its AI build,
 CPRT year-1 growth 5%. TSM, ASML, AMZN, AVGO, AMD, COST, ISRG, CPRT, RACE
 and RMD were trimmed; MSFT, META, AAPL, V, MA, MCO, ORLY and BRK.B were
-already cautious.
+already cautious. MELI (8 Dec 2026): growth 15-6 / 25-14 / 30-16%, target
+margin 6 / 10 / 13% (today 7.4%, 5-year average 10.9%), sales-to-capital
+2.0 / 2.5 / 3.0, terminal ROIC 12 / 18 / 24%, lambda 1. NU (Bank valuation
+tab): book equity growth 12-5 / 22-11 / 28-15%, ROE from 31.9% to 18 / 24 /
+28%, terminal ROE 12 / 16 / 20%, beta 0.97 (non-bank financial services,
+the cautious choice over Damodaran's money-center bank 0.76), lambda 1.
 
 ## Tracker (7 Dec 2026)
 
 INTC was dropped (quality v2 score 29), then INTU, ADBE and ACN at the
 user's request (not interested in them). NFLX, RMD and AMS (Amadeus) were
 added (now Inputs/Methods/Quality rows 27-29, DCF rows 71-79), picked from
-Intrinsiqq screens by combined quality and value rank. The tracker holds 25
-companies; the dashboards use rows 6-30. The RMD row went ADSK (overvalued) -> GDDY -> RMD the
+Intrinsiqq screens by combined quality and value rank. MELI (row 30, DCF
+80-82) and NU (row 31, DCF 83-85) were added on 8 Dec 2026 at the user's
+request. The tracker holds 27 companies; the dashboards use rows 6-32. The RMD row went ADSK (overvalued) -> GDDY -> RMD the
 same day: the user wanted a non-tech name, and RMD had the best quality of
 the non-tech runners-up. Others to consider next: EXPE, ZTS, FICO, TEL.
 Saved Intrinsiqq data (trial) lives in research/quality/data/
@@ -260,7 +297,9 @@ filings and the Intrinsiqq connector. Project skills in `.claude/skills/`:
 
 Engines and tools: `research/quality/quality_v2.py` (quality v2),
 `research/methods/forward_eps_methods.py` (forward-EPS methods and blend),
-`research/dcf/dcf_check.py` (a stock's three DCF rows), and
+`research/dcf/dcf_check.py` (a stock's three DCF rows; year-by-year growth
+and country risk), `research/banks/bank_equity_check.py` (Bank valuation
+tab), and
 `research/tools/sec_facts.py` (TTM and balance-sheet facts from SEC XBRL,
 generic User-Agent). Keep inputs that contain third-party data in scratch
 folders or `research/quality/data/` (excluded), never in the repo.

@@ -13,7 +13,8 @@ two decimals.
 
 ## 1. Quality score v2
 
-1. Read Quality!A5:AH32 and the stock rows on Inputs (G, J, K, AU, AV, AP, X,
+1. Read Quality!A5:AH31 (and check each row's facts in AM:BD belong to the
+   ticker in A: the filter must span A:BT so sorting keeps rows whole) and the stock rows on Inputs (G, J, K, AU, AV, AP, X,
    AA) and the DCF base cost of capital (years 1-5).
 2. Check `research/quality/data/` (git-excluded, Intrinsiqq data) holds the
    same facts: quality_data.json, bal.json ([total assets, current assets,
@@ -44,7 +45,17 @@ and the DCF story (DCF C:P), then run
 (value per share by scenario) and Methods B (weighted). Small differences
 (cents) come from the live price moving the beta; anything larger is a bug.
 Deep-dive tabs (`<TICKER> Damodaran`) are checked the same way from the tab's
-Step 4 inputs.
+Step 4 inputs. Growth may be given year by year (a list of five) and
+non-US operations need Inputs R, AN and AO in the JSON.
+
+## 3b. Banks
+
+For a bank (Bank valuation tab, e.g. NU) write a JSON as described in
+`research/banks/bank_equity_check.py` (book equity, today's ROE, beta, CRP,
+lambda, shares, stories) and compare with the tab's CH (value per share)
+and Methods B. Bank quality rows use the bank scorecard: a "bank" entry in
+quality_data.json (roe, ke, ni, ta_prior, equity, ta) with net margins in
+"om".
 
 ## 4. Report
 

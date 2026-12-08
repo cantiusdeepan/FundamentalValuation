@@ -21,29 +21,49 @@ Each JSON file (keep it outside the repo, e.g. in a scratch folder) holds:
      "story": {"Bear": [g1, g2_5, target_margin, s2c_1_5, s2c_6_10, roic],
                "Base": [...], "Bull": [...]}}
 
-Inputs letters are the Inputs tab columns (USD bn, shares in bn). Lambda and
-country risk premium are taken as zero (US-domiciled stocks); extend `wacc`
-for others. Leases signed but not started (BC) are deducted in the bridge
+g1 may also be a list of the five growth rates for years 1-5 (g2_5 is then
+ignored). Optional Inputs letters: R (country risk premium), AO (lambda;
+leave out to let beta carry country risk), AL and AM (interest expense and
+average maturity, for the market value of debt, Inputs AQ).
+
+Inputs letters are the Inputs tab columns (USD bn, shares in bn). Leases signed but not started (BC) are deducted in the bridge
 only, as CLAUDE.md requires.
 """
 import json
 import sys
 
 
+def market_debt(s, kd):
+    """Inputs AQ: market value of debt, Damodaran's way, when interest
+    expense (AL) and average maturity (AM) are given; book debt otherwise."""
+    K, AL, AM = s["K"], s.get("AL"), s.get("AM")
+    if not K or not AL or not AM:
+        return K
+    return AL * (1 - (1 + kd) ** -AM) / kd + K / (1 + kd) ** AM
+
+
 def wacc(s, price, rf, erp, cds):
+    """Cost of equity = rf + beta x ERP + (lambda, or beta) x country risk
+    premium (Inputs R, AO); terminal beta 1.0, with the same lambda."""
     kd = rf + cds * s["AN"] + s["Q"]
-    debt = s["K"] + s["AU"] + s.get("AV", 0)          # leases count as debt
+    debt = market_debt(s, kd) + s["AU"] + s.get("AV", 0)   # leases are debt
     mcap = price * s["M"]
     beta = s["AJ"] * (1 + (1 - s["AK"]) * debt / mcap)
     w = debt / (debt + mcap)
-    w1 = (1 - w) * (rf + beta * erp) + w * kd * (1 - s["AK"])
-    wt = (1 - w) * (rf + erp) + w * kd * (1 - s["AK"])   # terminal beta 1.0
+    crp, lam = s.get("R", 0), s.get("AO")
+    w1 = ((1 - w) * (rf + beta * erp + (beta if lam is None else lam) * crp)
+          + w * kd * (1 - s["AK"]))
+    wt = ((1 - w) * (rf + erp + (1.0 if lam is None else lam) * crp)
+          + w * kd * (1 - s["AK"]))
     return kd, w1, wt
 
 
 def operating_value(g1, g25, m1, mt, s1, s2, roic, R0, te, tm, w1, wt, gt,
                     cy=5, p_fail=0.0, proceeds=0.0):
-    g = [g1] + [g25] * 4 + [g25 - (g25 - gt) * k / 5 for k in range(1, 6)]
+    """g1 is year-1 growth and g25 the growth for years 2-5, or g1 is a list
+    of the five growth rates for years 1-5 (then g25 is ignored)."""
+    g5 = list(g1) if isinstance(g1, (list, tuple)) else [g1] + [g25] * 4
+    g = g5 + [g5[4] - (g5[4] - gt) * k / 5 for k in range(1, 6)]
     rev = [R0]
     for x in g:
         rev.append(rev[-1] * (1 + x))

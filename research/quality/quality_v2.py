@@ -22,6 +22,13 @@ References for the checks:
 
 ROIC excludes construction in progress (Quality BP:BQ).
 Weights and bands mirror Assumptions rows 56-104 of the workbook (OPINION).
+
+Banks and lenders (a "bank" entry in quality_data.json; Assumptions rows
+110-121, from 8 Dec 2026) keep the same weights with bank versions of the
+checks that do not fit a bank: ROE minus cost of equity in the value-creation
+slot, return on assets (net income / prior-year assets) in the gross
+profitability slot, net margins in the durability slots, and equity / total
+assets in the net-debt slot. Interest coverage and the F-score are left out.
 """
 import json, os, sys
 
@@ -36,6 +43,8 @@ BANDS = {
     "stb":  ([.90, .80, .65, .50], [100, 75, 50, 25, 0]),
     "nd":   ([0, 1, 2, 3], [100, 80, 60, 30, 0]),          # at most
     "cov":  ([20, 10, 5, 2.5], [100, 75, 50, 25, 0]),
+    "roa":  ([.02, .015, .01, .005], [100, 75, 50, 25, 0]),   # banks
+    "eqa":  ([.12, .10, .08, .06], [100, 75, 50, 25, 0]),     # banks
 }
 FLOAT_SET_ASIDE = {"BKNG": 11.67}   # $bn traveller float, BKNG Damodaran tab
 NOT_MEANINGFUL_ROIC = {"BRK.B"}     # insurer
@@ -85,9 +94,30 @@ def fscore(b, i, cfo, drop_ltd=False):
     return None if len(ok) < 7 else sum(ok) / len(ok) * 9
 
 
+def bank_score(x, X, AA):
+    """Bank scorecard: om holds net margins; x["bank"] the bank facts."""
+    b, p = x["bank"], {}
+    if x["q"] is not None:
+        p["intr"] = x["q"]
+    p["roic"] = ge(b["roe"] - b["ke"], "roic")
+    p["gpa"] = ge(b["ni"] / b["ta_prior"], "roa")
+    om = x["om"]
+    avg = sum(om) / len(om)
+    p["lvl"] = ge(avg, "lvl")
+    p["trd"] = ge(om[0] - avg, "trd")
+    p["stb"] = ge(0 if avg <= 0 else max(0, min(om) / avg), "stb")
+    p["nd"] = ge(b["equity"] / b["ta"], "eqa")
+    p["moat"] = (X + AA) / 2 * 20
+    if len([k for k in p if k != "moat"]) < MIN_FACT_CHECKS:
+        return None, p
+    return sum(p[k] * W[k] for k in p) / sum(W[k] for k in p), p
+
+
 def score(t, d, bal, inc, cfo, sheet):
     x = d[t]
     G, J, K, AU, AV, AP, X, AA = sheet["inputs_G_J_K_AU_AV_AP_X_AA"][t]
+    if "bank" in x:
+        return bank_score(x, X, AA)
     wacc = sheet["wacc_years_1_5"][t]
     p = {}
     if x["q"] is not None:

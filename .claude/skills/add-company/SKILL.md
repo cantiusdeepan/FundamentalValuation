@@ -31,6 +31,22 @@ settings every stock shares. Work in this order and verify at the end.
   euro shares per tracked share (2 for an ADR of 2 shares). Test the symbol
   with `GOOGLEFINANCE(symbol,"price")` in a temporary tab, then delete the tab.
 
+## 1b. Banks and lenders
+
+A bank (deposits and debt are raw material) is valued on the "Bank
+valuation" tab, not on the firm DCF: copy its last three rows, set book
+equity, today's ROE, growth, target and terminal ROE, and link the bank's
+DCF rows' CN to the tab's value per share (clear the rest of those rows).
+On Inputs set G = net income, J = K = 0, AJ = the industry equity beta.
+Give its Quality row the bank formulas (copy NU's row: F = ROE, G = cost of
+equity from the tab, J = ROA, L:P = net margins, Z = equity / assets from
+BR). Add the ticker to Assumptions B121 and a "bank" entry to the quality
+engine's data. A lender inside a non-bank (MELI): treat credit funding whose
+cost is in cost of revenue as operating, and net customer balances out of
+cash. Non-US operations: set Inputs R (revenue-weighted country risk
+premium), AN (country default spread) and AO (lambda 1 when nearly all
+revenue is abroad).
+
 ## 2. Opinions (yellow, Claude's proposal with a note the user can change)
 
 Growth years 1 and 2-5, target margin, sales-to-capital (1-5, 6-10), terminal
@@ -46,7 +62,7 @@ link to Assumptions (never type them in a row).
 - New stock: copy the last row on Inputs, Methods and Quality; copy the last
   three DCF rows; insert a row inside the Dashboard and Dashboard EUR tables
   (above the last row) so filters and colour rules widen, point column A at
-  the new Inputs row, and widen the rows 6-30 ranges (rows 6 to the last company) in the Sort order
+  the new Inputs row, and widen the rows 6-32 ranges (rows 6 to the last company) in the Sort order
   formulas (Dashboard V, EUR W) and the top-8 count (Dashboard G3). Dashboard C / EUR D
   (Deep dive done) fill in automatically.
 - Update notes on Inputs F (sources), Q (spread), AI (industry), and Quality
