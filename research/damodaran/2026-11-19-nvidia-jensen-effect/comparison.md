@@ -70,3 +70,34 @@ On our NVDA base inputs, step by step from our original mechanics (`method_compa
 Now: NVDA bear $71.40, base $211.35, bull $337.80; weighted (35/45/20) $187.66; blended buy threshold $185.02. The Dashboard signal stays at Buy.
 
 Still not adopted: R&D capitalisation, NVIDIA's own purchase commitments as debt (would take our base to $193.14) and his 9.79% cost of capital (would take it to $221.79).
+
+## Q3 FY27 10-Q (filed 9 Dec 2026)
+
+Facts updated on the NVDA tab and Inputs (10 Dec 2026), checked with
+`q3fy27_10q_whatif.py`, which rebuilds the tab from `research/dcf/dcf_check.py`:
+
+- Operating leases $6.342bn (was $5.0bn from the Q2 10-Q).
+- $74bn of data-center leases signed but not yet started, counted as lease debt in the bridge only, as for Alphabet: 3 years to start and a 15-year term (opinions), present value $42.2bn.
+- No minority interests on NVIDIA's balance sheet: the $1.6bn taken from Damodaran's inputs is removed.
+- Interest expense $0.801bn TTM, average debt maturity 10.7 years; core EPS $8.35 (TTM diluted EPS $9.31 less $31.0bn of stake gains after 25% tax).
+
+Result: bear $67.21, base $185.67, bull $299.72, weighted (35/50/15 as on the tab) $161.32, from $162.87. Blended fair value $171.18, buy price $154.06, strong buy $119.82; the signal stays Buy.
+
+What-ifs for the concerns raised after the 10-Q (weighted value, change from $161.32):
+
+| What-if | Weighted | Change |
+|---|---|---|
+| Lose China data-center and South-East-Asia-headquartered revenue (about 3%) | $156.51 | -$4.81 |
+| Same, and target margin 1 point lower | $154.02 | -$7.30 |
+| Lose all China and South-East-Asia-headquartered revenue (about 9%) | $146.88 | -$14.43 |
+| Export-control fine of $10bn / $25bn | $160.90 / $160.28 | -$0.41 / -$1.03 |
+| Expected guarantee loss 20% in the base case (5% now) | $160.93 | -$0.38 |
+| Neocloud cloud-service commitments as debt (about $25bn) | $160.28 | -$1.03 |
+| Base stake haircut 20% | $160.83 | -$0.49 |
+| Vendor-financed demand fades: revenue 10% lower every year | $145.28 | -$16.04 |
+| Partner commitments counted in full in the base case, as Damodaran does | $158.88 | -$2.44 |
+| Combined "worried" case (first two rows, $10bn fine, guarantees, neocloud, haircut, 5% receivables loss) | $151.53 | -$9.79 |
+| Worried case plus vendor-financed demand fading | $136.22 | -$25.10 |
+| Scenario weights 35/45/20 instead of 35/50/15 | $167.02 | +$5.70 |
+
+At a price of $126.31 the base story is worth the price only if revenue falls about 3% a year in years 2-5 after next year's 50% growth.
