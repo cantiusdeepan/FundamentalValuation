@@ -70,10 +70,16 @@ if __name__ == '__main__':
     print(f"Own commitments PV {OWN:.1f} (estimate), partner backstops PV {PART:.1f}")
     before = value()
     show('Before 10 Dec 2026 (sheet 111.39 / 331.83 / 474.72 / 330.61)', before)
-    adopted = dict(G=157.976, claims={k: 13.807 + 57.3 + 800.9 + 10 for k in W})
+    # 10 Dec 2026, normal-scrutiny treatment (your choice: Alphabet is not under NVIDIA's investigations):
+    # accrued fines in every scenario; partner backstops at an expected loss of 100% / 5% / 0%;
+    # further legal costs $10bn / $5bn / 0; Alphabet's own commitments a memo only.
+    adopted = dict(G=157.976, claims={'Bear': 13.807 + 57.3 + 10, 'Base': 13.807 + 0.05 * 57.3 + 5,
+                                      'Bull': 13.807})
     now = value(**adopted)
-    show('Adopted 10 Dec 2026 (sheet 40.00 / 260.43 / 403.31 / 259.21)', now, before)
-    print('\nOne at a time, from before')
+    show('Adopted 10 Dec 2026 (sheet 104.76 / 329.99 / 473.51 / 328.00)', now, before)
+    show(' NVDA-style package (own commitments as debt everywhere), not adopted',
+         value(G=157.976, claims={k: 13.807 + 57.3 + 800.9 + 10 for k in W}), now)
+    print('\nOne at a time, from before (every scenario)')
     show(' operating income 157.98 (GAAP + $1.0bn DMA fines)', value(G=157.976), before)
     show(' accrued fines and settlements $13.8bn', value(claims={k: 13.807 for k in W}), before)
     show(' partner backstops and guarantees ($70.8bn)', value(claims={k: PART for k in W}), before)
