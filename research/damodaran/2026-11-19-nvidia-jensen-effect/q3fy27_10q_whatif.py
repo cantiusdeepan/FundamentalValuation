@@ -8,7 +8,8 @@ from dcf_check import wacc, operating_value
 
 S = dict(F=361.808, G=239.09, I=0.165, J=97.731, K=32.371, M=24.186, Q=0.006,
          AJ=1.5046, AK=0.25, AN=0.0022, AL=0.801, AM=10.7, AU=6.342, AV=0)
-PRICE, RF, ERP, CDS = 126.31, 0.0474, 0.0419, 2 / 3
+PRICE = float(sys.argv[1]) if len(sys.argv) > 1 else 126.31   # live price moves the beta a little
+RF, ERP, CDS = 0.0474, 0.0419, 2 / 3
 LISTED, PLACE_PAID, PLACE_VAL, PRIVATE = 44.219, 10.0, 0.120482 * 77, 65.528
 STAKES = LISTED + PLACE_VAL + PRIVATE
 STORY = {'Bear': [0.40, -0.05, 0.42, 2.0, 2.0, None],
@@ -44,7 +45,34 @@ def show(label, r, ref=None):
     print(f"{label:62s} {s}{d}")
 
 
+# The story adopted on 10 Dec 2026 (the user's choice, at least as cautious as Damodaran):
+# all China and South-East-Asia-headquartered revenue out (9%), his commitments method in every
+# scenario on Q3 FY27 numbers (partners $121.5bn, NVIDIA's own $393.3bn excluding the leases
+# already counted), $10bn of export-control fines, weights 35/50/15, November stake gain not counted.
+PARTNERS_PV, OWN_PV, FINES = 121.5, 393.3, 10.0
+CAUTIOUS = dict(story={'Bear': [1.4 * 0.91 - 1, -0.05, 0.42, 2.0, 2.0, None],
+                       'Base': [1.5 * 0.91 - 1, 0.06, 0.55, 2.0, 2.5, 0.20],
+                       'Bull': [1.6 * 0.91 - 1, 0.12, 0.62, 2.5, 3.0, 0.25]},
+                guar={'Bear': PARTNERS_PV, 'Base': PARTNERS_PV, 'Bull': PARTNERS_PV},
+                extra_claims=OWN_PV + FINES)
+
+
+def commitments_pv(sched, r=0.0549):
+    """Damodaran's lease converter: years 1-5 as given, 'year 6 and beyond' as an annuity of
+    round(b6 / average of years 1-5) years after year 5, or one payment in year 6."""
+    pv = sum(v / (1 + r) ** (i + 1) for i, v in enumerate(sched[:5]))
+    b6 = sched[5]
+    n = round(b6 / (sum(sched[:5]) / 5)) if b6 > 0 else 0
+    return pv + ((b6 / n * (1 - (1 + r) ** -n) / r) / (1 + r) ** 5 if n > 0 else b6 / (1 + r) ** 6)
+
+
 if __name__ == '__main__':
+    # Q3 FY27 10-Q commitments by fiscal year (rem. FY27, FY28, FY29, FY30, FY31, FY32+), leases excluded
+    own = [82, 221, 101, 18, 12, 10]
+    print(f"NVIDIA's own commitments PV {commitments_pv(own):.1f}; partners ($150bn over years 2-6) PV "
+          f"{commitments_pv([0, 30, 30, 30, 30, 30]):.1f}")
+    show('Adopted 10 Dec 2026 (sheet: 44.30 / 147.81 / 251.37 / 127.12)', value(**CAUTIOUS))
+    print()
     now = value()
     show('Sheet after 10-Q facts (should be 67.21/185.67/299.72/161.32)', now)
     show('Before: minority 1.6, no leases-not-started (old facts approx)', value(minority=1.558, extra_claims=-42.2), now)

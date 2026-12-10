@@ -58,14 +58,15 @@ engine implements it and reproduces his value to the cent.
   in the ratio on Assumptions D27:D31.
 
 Not adopted from Damodaran: R&D capitalisation, counting a company's own
-purchase commitments as debt, and his single WACC from industry averages.
+purchase commitments as debt (except NVDA, below), and his single WACC from
+industry averages.
 
 ## Settings shared by every stock (Assumptions tab)
 
 Any opinion that applies to every stock lives on the Assumptions tab as a
 named range, and the DCF rows and deep-dive tabs link to it. Never type one
 of these into a stock's row; a stock that differs gets a typed override with
-a note (NVDA keeps scenario weights of 35/45/20).
+a note (NVDA keeps scenario weights of 35/50/15, confirmed 10 Dec 2026).
 
 - Scenario weights: WeightBear, WeightBase, WeightBull (B47:B49).
 - ConvergenceYear (B51), FailureProb (B52), FailureProceeds (B53).
@@ -243,6 +244,13 @@ it is operating float, not excess cash.
 
 
 Deep-dive tabs exist for GOOG, NVDA, BKNG, RYAAY, RMS, NFLX and AMS. Story caution:
+NVDA at least as cautious as Damodaran (the user's choice, 10 Dec 2026, after
+the Q3 FY27 10-Q): his commitments method in every scenario on the latest 10-Q
+(partner guarantees and commitments, and NVIDIA's own commitments excluding the
+leases already counted, discounted at the pre-tax cost of debt; bridge only, not
+in the cost of capital); all revenue from customers headquartered in China and
+Brazil, Indonesia, Malaysia, Singapore and Thailand removed (9%, year-1 growth
+x 0.91); $10bn of export-control fines; November 2026 stake gain not counted.
 BKNG cautious (agentic-AI disintermediation), RYAAY moderately cautious
 (cyclical, fuel and Boeing risk), RMS cautious (priced far above a
 conservative story), NFLX very cautious (the user's own story, 7 Dec 2026:

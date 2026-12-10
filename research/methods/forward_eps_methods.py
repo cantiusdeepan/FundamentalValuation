@@ -1,13 +1,13 @@
 # Independent check of the Methods tab forward-EPS methods (Buffett / Munger quality-linked P/E, Lynch on capped
 # forward EPS) and the blended fair value. Inputs are the sheet values read on 7 Dec 2026; rerun with fresh
-# values after a change. Data refreshed 8 Dec 2026 (cautious DCF pass of 7 Dec; MELI and NU added; Quality tab realigned; NVDA Q3 FY27 10-Q facts 10 Dec 2026): NFLX, RMD and AMS added (ACN added then dropped); INTC, INTU, ADBE and ACN dropped. Method weights: Assumptions B26:B31 (70% Damodaran at 7 Dec 2026).
+# values after a change. Data refreshed 8 Dec 2026 (cautious DCF pass of 7 Dec; MELI and NU added; Quality tab realigned; NVDA Q3 FY27 10-Q facts and cautious story 10 Dec 2026): NFLX, RMD and AMS added (ACN added then dropped); INTC, INTU, ADBE and ACN dropped. Method weights: Assumptions B26:B31 (70% Damodaran at 7 Dec 2026).
 # ticker: E core EPS, F fwd EPS, J growth, B dcf, M graham, S greenblatt, U marks, q quality | sheet O, Q, W
 D = """TSM 14.53 22.75 0.2 240.83288 297.72255 292.68770 240.83288 93.15000 329.61014 348.72000 262.45009
 MSFT 18.04 20.08 0.14 408.18494 369.64314 362.01284 408.18494 76.76667 326.95595 281.12000 387.75620
 ASML 36.7 61.69 0.15 717.26323 751.99020 730.51120 717.26323 94.52778 807.14718 633.07500 724.65171
 GOOG 10.56 15.41 0.14 329.50598 216.37647 220.63788 329.50598 79.68889 201.64588 168.53760 294.67181
 AMZN 7.4 10.91 0.18 146.37126 151.62745 153.66200 146.37126 53.91667 110.25605 157.17600 143.84038
-NVDA 8.35 16.61 0.25 161.31843 171.09314 164.22969 161.31843 89.04444 190.45422 260.93750 171.17527
+NVDA 8.35 16.61 0.25 127.11508 171.09314 164.22969 127.11508 89.04444 190.45422 260.93750 146.20683
 META 29.84 35.56 0.15 594.51850 611.42745 579.13714 594.51850 86.71667 613.38706 514.74000 592.51972
 AVGO 7.93 19.27 0.25 182.78135 162.48725 137.45561 182.78135 81.92778 169.58746 247.81250 182.41603
 AAPL 8.98 9.42 0.08 161.22812 158.17712 179.31744 161.22812 95.21053 181.18131 75.36000 158.48497

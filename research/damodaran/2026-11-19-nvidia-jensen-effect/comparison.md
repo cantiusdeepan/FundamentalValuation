@@ -101,3 +101,17 @@ What-ifs for the concerns raised after the 10-Q (weighted value, change from $16
 | Scenario weights 35/45/20 instead of 35/50/15 | $167.02 | +$5.70 |
 
 At a price of $126.31 the base story is worth the price only if revenue falls about 3% a year in years 2-5 after next year's 50% growth.
+
+## Adopted on 10 Dec 2026: at least as cautious as Damodaran
+
+The user chose to match Damodaran on financing and to keep two of the what-ifs:
+
+- **His commitments method, in every scenario**, on Q3 FY27 numbers with his converter (`commitments_pv` in `q3fy27_10q_whatif.py`), discounted at our pre-tax cost of debt (5.49%):
+  - NVIDIA's own commitments, leaving out the $74bn of leases already counted: $444bn, present value $393.3bn (his $322.5bn on Q2 numbers).
+  - Partner guarantees ($118.0bn) and neocloud cloud-service commitments ($32bn): $150bn over years 2-6, present value $121.5bn (his $124bn).
+  - With the $48.6bn of leases, about $563bn is deducted, against his $446.5bn. On Q3 numbers his converter would put the leases at about $55bn instead of our $42bn (it puts the $63bn due after FY2031 in a single year), a difference of about $0.50 a share.
+- **All revenue from customers headquartered in China and the five South-East Asian countries out** (9%, year-1 growth x 0.91), in every scenario.
+- **$10bn of export-control fines**, in every scenario.
+- Weights stay 35/50/15; the $12.7bn November stake gain is not counted.
+
+Result: bear $44.30, base $147.81, bull $251.37, weighted $127.12 (price $125.57). Blended fair value $146.21, buy price $131.59, strong buy $102.34; the signal stays Buy.
