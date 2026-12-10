@@ -58,8 +58,8 @@ engine implements it and reproduces his value to the cent.
   in the ratio on Assumptions D27:D31.
 
 Not adopted from Damodaran: R&D capitalisation, counting a company's own
-purchase commitments as debt (except NVDA, below), and his single WACC from
-industry averages.
+purchase commitments as debt (except NVDA and GOOG, below), and his single
+WACC from industry averages.
 
 ## Settings shared by every stock (Assumptions tab)
 
@@ -251,6 +251,12 @@ leases already counted, discounted at the pre-tax cost of debt; bridge only, not
 in the cost of capital); all revenue from customers headquartered in China and
 Brazil, Indonesia, Malaysia, Singapore and Thailand removed (9%, year-1 growth
 x 0.91); $10bn of export-control fines; November 2026 stake gain not counted.
+GOOG the same way (10 Dec 2026, "a very similar approach"): his commitments
+method in every scenario on the Q3 2026 10-Q (own purchase commitments $924bn
+plus $21bn forward funding, PV $801bn, an estimate as the 10-Q has no yearly
+schedule; partner backstops and guarantees $71bn, PV $57bn), $13.8bn of accrued
+fines and $10bn of expected legal costs; no revenue cut adopted (what-ifs in
+research/alphabet/).
 BKNG cautious (agentic-AI disintermediation), RYAAY moderately cautious
 (cyclical, fuel and Boeing risk), RMS cautious (priced far above a
 conservative story), NFLX very cautious (the user's own story, 7 Dec 2026:
