@@ -251,13 +251,15 @@ leases already counted, discounted at the pre-tax cost of debt; bridge only, not
 in the cost of capital); all revenue from customers headquartered in China and
 Brazil, Indonesia, Malaysia, Singapore and Thailand removed (9%, year-1 growth
 x 0.91); $10bn of export-control fines; November 2026 stake gain not counted.
-GOOG the GOOG under normal scrutiny (the user's choice, 10 Dec 2026: Alphabet is not in
+GOOG under normal scrutiny (the user's choice, 10 Dec 2026: Alphabet is not in
 NVIDIA's troubled waters): $13.8bn of accrued fines in every scenario; partner
 backstops and guarantees ($71bn, PV $57bn by Damodaran's method) at an expected
 loss of 100% / 5% / 0% (bear / base / bull); further legal costs $10bn / $5bn /
-0; its own $924bn of purchase commitments a memo only (what-ifs in
-research/alphabet/).
-ious (agentic-AI disintermediation), RYAAY moderately cautious
+0; its own $924bn of purchase commitments a memo only; the SpaceX stake at
+Damodaran's June 2026 IPO value (about $98 a share, 12 Dec 2026, as for
+Anthropic's $77; type the market price in the tab's C138 to switch back),
+cut 20% in the bear case (what-ifs in research/alphabet/).
+BKNG cautious (agentic-AI disintermediation), RYAAY moderately cautious
 (cyclical, fuel and Boeing risk), RMS cautious (priced far above a
 conservative story), NFLX very cautious (the user's own story, 7 Dec 2026:
 growth 4-11%, target margin 26% / 30% / 32% (bear / base / bull; today 31%),

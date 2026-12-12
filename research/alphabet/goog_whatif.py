@@ -1,13 +1,15 @@
 """GOOG tab rebuilt from research/dcf/dcf_check.py mechanics plus the tab's bridge
-(SpaceX at market with a bear haircut, Anthropic at Damodaran's $77, other stakes),
-then the NVDA-style what-ifs on the Q3 2026 10-Q.  Run: python3 goog_whatif.py [price] [spacex price]"""
+(SpaceX at Damodaran's ~$98 a share with a bear haircut, Anthropic at Damodaran's $77, other stakes),
+then the NVDA-style what-ifs on the Q3 2026 10-Q.
+Run: python3 goog_whatif.py [price] [spacex value per share, default 98 = Damodaran's IPO valuation]
+(pass the live SpaceX price as the second argument to value the stake at market, as before 12 Dec 2026)"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dcf'))
 from dcf_check import wacc, operating_value
 
 PRICE = float(sys.argv[1]) if len(sys.argv) > 1 else 268.34
-SPACEX_PX = float(sys.argv[2]) if len(sys.argv) > 2 else 139.22
+SPACEX_VAL = float(sys.argv[2]) if len(sys.argv) > 2 else 98.0   # Damodaran, June 2026 (secondary sources)
 S = dict(F=471.098, G=158.5, I=0.181, J=265.098, K=126.118, M=12.368, Q=0.006,
          AJ=1.0207, AK=0.25, AN=0.002186, AL=3.076, AM=13.7, AU=24.2, AV=0)
 RF, ERP, CDS = 0.0474, 0.0419, 2 / 3
@@ -30,7 +32,7 @@ def value(story=STORY, w=W, G=None, rev_cut=0.0, margin_shift=0.0, s2c_shift=(0.
     az, ba, bb = LEASE_NS
     lease_ns = az / bb * (1 - (1 + kd) ** -bb) / kd / (1 + kd) ** ba
     m1 = (s['G'] + s['AU'] * kd) / s['F']
-    spacex = SPACEX_SH * SPACEX_PX
+    spacex = SPACEX_SH * SPACEX_VAL
     other = (MKT_EQ - SPACEX_IN_J) + (PRIVATE_ALL - ANTH_CARRY)
     out = {}
     for k, (g1, g25, mt, s1, s2, r) in story.items():
@@ -69,14 +71,14 @@ if __name__ == '__main__':
     OWN, PART = commitments_pv(own, KD), commitments_pv([0] + [70.8 / 5] * 5, KD)
     print(f"Own commitments PV {OWN:.1f} (estimate), partner backstops PV {PART:.1f}")
     before = value()
-    show('Before 10 Dec 2026 (sheet 111.39 / 331.83 / 474.72 / 330.61)', before)
+    show('Before 10 Dec 2026', before)
     # 10 Dec 2026, normal-scrutiny treatment (your choice: Alphabet is not under NVIDIA's investigations):
     # accrued fines in every scenario; partner backstops at an expected loss of 100% / 5% / 0%;
     # further legal costs $10bn / $5bn / 0; Alphabet's own commitments a memo only.
     adopted = dict(G=157.976, claims={'Bear': 13.807 + 57.3 + 10, 'Base': 13.807 + 0.05 * 57.3 + 5,
                                       'Bull': 13.807})
     now = value(**adopted)
-    show('Adopted 10 Dec 2026 (sheet 104.76 / 329.99 / 473.51 / 328.00)', now, before)
+    show('Adopted (sheet 12 Dec at $264.80: 103.30 / 328.30 / 471.89 / 326.37)', now, before)
     show(' NVDA-style package (own commitments as debt everywhere), not adopted',
          value(G=157.976, claims={k: 13.807 + 57.3 + 800.9 + 10 for k in W}), now)
     print('\nOne at a time, from before (every scenario)')
