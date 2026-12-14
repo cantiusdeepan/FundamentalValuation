@@ -106,6 +106,26 @@ Forward-EPS methods (from 7 Dec 2026):
 
 Verify with `research/methods/forward_eps_methods.py`.
 
+Greenwald EPV (reference only, Methods AF:AI, from 14 Dec 2026; the user
+asked whether to adopt it after a Reddit EPV write-up of ACN):
+
+- EPV = TTM revenue x 5-year average operating margin (Quality Q) + the
+  DCF lease add-back, x (1 - marginal tax) / cost of capital (years 1-5,
+  DCF base row), + the DCF base case's bridge (CM - CL), / diluted shares.
+  Depreciation is taken as maintenance capex. Banks: net income / cost of
+  equity.
+- Also shown: price / EPV and the perpetual growth the price implies at the
+  base-case terminal ROIC (price x shares - bridge = NOPAT x (1 - g / ROIC)
+  / (WACC - g)).
+- Not in the blend: it leaves out growth by design (16-77% of the DCF value
+  for every growing stock on 14 Dec 2026), so blending it in would be a
+  second safety margin. It is a floor and a check, and the Stock Valuation
+  Tracker scores it (Log W).
+- Add new columns to Methods only after AE: the tracker's Snapshot tab
+  reads Methods, Dashboard, Inputs and DCF by column position.
+
+Verify with `research/methods/epv_check.py`.
+
 Signal, with bands from Assumptions measured from the blended buy:
 
 - Strong buy: price <= strong buy.
@@ -313,12 +333,25 @@ filings and the Intrinsiqq connector. Project skills in `.claude/skills/`:
 
 Engines and tools: `research/quality/quality_v2.py` (quality v2),
 `research/methods/forward_eps_methods.py` (forward-EPS methods and blend),
+`research/methods/epv_check.py` (Greenwald EPV reference columns),
 `research/dcf/dcf_check.py` (a stock's three DCF rows; year-by-year growth
 and country risk), `research/banks/bank_equity_check.py` (Bank valuation
 tab), and
 `research/tools/sec_facts.py` (TTM and balance-sheet facts from SEC XBRL,
 generic User-Agent). Keep inputs that contain third-party data in scratch
 folders or `research/quality/data/` (excluded), never in the repo.
+
+## Method tracker and the next run (from 13 Dec 2026)
+
+- "Stock Valuation Tracker" (Google Sheet) logs every method's value per
+  stock at each snapshot (Log tab; June and December) and scores the
+  methods against later prices (Stock, Outlook, Forecasts, Scorecard). Its
+  Snapshot tab imports an analysis sheet by link and checks the column
+  positions (B4 must say OK). Columns A:T and W (Greenwald EPV) are pasted
+  as values; Log U:V fill themselves. Never edit old Log rows.
+- "Feb 2027 - Stocks - Quality and Value check" is the copy for the next
+  run. Make a method or layout change in both this workbook and the Feb
+  copy, and in the tracker if it logs the change.
 
 ## Housekeeping
 

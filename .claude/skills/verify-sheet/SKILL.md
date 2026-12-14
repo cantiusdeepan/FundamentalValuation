@@ -36,6 +36,18 @@ AU:AV current assets, AW:AX current liabilities.
 3. Run it: it must print `mismatches: 0`. Its P/E settings must match
    Assumptions B18 and B107, the PEG Assumptions LynchPEGBuy.
 
+## 2b. Greenwald EPV (reference columns)
+
+1. Read Methods AF:AI (EPV, normalised margin, price / EPV, implied growth)
+   and, for each stock, DCF base-row Q, R, U, W, Z, CL, CM, Inputs G and U,
+   Quality Q (and Quality G for a bank).
+2. Update the stock's line in `D` inside `research/methods/epv_check.py`
+   (revenue, 5-year average margin, lease add-back = DCF R - Inputs G,
+   marginal tax, cost of capital years 1-5, bridge = CM - CL, shares, price,
+   terminal ROIC | sheet EPV and implied growth).
+3. Run it: it must print `mismatches: 0`. EPV is not in the blend, so it
+   needs no change to `forward_eps_methods.py`.
+
 ## 3. DCF rows
 
 For each stock whose DCF changed, write a small JSON (in a scratch folder,
