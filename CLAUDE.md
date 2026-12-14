@@ -141,9 +141,11 @@ the signal.
 Dashboard layout (7 Dec 2026, made readable for sharing): A ticker, B company,
 C deep dive done, D current price, E my buy price, F my strong-buy price,
 G signal, H price vs my buy price, I lowest fair value, then method values
-(J-P), context (Q-T) and sort columns (U-V). Dashboard EUR is the same with the
+(J-P), context (Q-T), sort columns (U-V) and, for reference, Greenwald EPV
+and price / EPV (W-X, from 14 Dec 2026). Dashboard EUR is the same with the
 IBKR listing in C, so everything from D shifts one column right (price E,
-buy F, strong buy G, signal H; rank V, sort W, euro price source X).
+buy F, strong buy G, signal H; rank V, sort W, euro price source X, EPV and
+price / EPV Y-Z). The filters span A:X and A:Z.
 
 The Dashboard and Dashboard EUR are one table each (rows 6-32, one row per
 company, filter on row 5) so the user can sort and filter. Keep them flat: no
