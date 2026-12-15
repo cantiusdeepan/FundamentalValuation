@@ -48,6 +48,15 @@ AU:AV current assets, AW:AX current liabilities.
 3. Run it: it must print `mismatches: 0`. EPV is not in the blend, so it
    needs no change to `forward_eps_methods.py`.
 
+## 2c. Macro stress (reference columns)
+
+1. Read DCF A:B, C, D:Q, T, U, W:Y, AG, CN and CP for every row, and Methods
+   AJ for the names you report (effective values, not rounded).
+2. Update `D` (and `AJ`) inside `research/methods/stress_check.py`, and `S`
+   if StressCoC (Assumptions B124) changed.
+3. Run it: it must print `mismatches: 0`. It revalues each row with
+   `research/dcf/dcf_check.py`, not with the sheet's formula.
+
 ## 3. DCF rows
 
 For each stock whose DCF changed, write a small JSON (in a scratch folder,

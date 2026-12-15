@@ -126,6 +126,23 @@ asked whether to adopt it after a Reddit EPV write-up of ACN):
 
 Verify with `research/methods/epv_check.py`.
 
+Macro stress test (reference only, from 15 Dec 2026; the user asked after a
+Reddit post on Mag 7 debt at the peak of the debt cycle):
+
+- StressCoC (Assumptions B124, OPINION, 1 point) is added to every DCF row's
+  cost of capital in every year, terminal included; a terminal ROIC equal to
+  the cost of capital (blank) follows the stressed rate. The story is
+  unchanged. DCF CP = CN less the fall in operating value per share, so
+  deep-dive rows keep their own bridge (it matches the tabs' "Extra cost of
+  capital" row).
+- Methods AJ = scenario-weighted CP; AK = W with the Damodaran and Marks /
+  Klarman values replaced by AJ (P/E-based methods unstressed, so the stress
+  is understated); AL = AK x (1 - MOS_FairBuy). Banks: blank.
+- Dashboard Y:Z and Dashboard EUR AA:AB show the stressed buy price and the
+  price against it. Not in the signal: never stack safety margins.
+
+Verify with `research/methods/stress_check.py`.
+
 Signal, with bands from Assumptions measured from the blended buy:
 
 - Strong buy: price <= strong buy.
@@ -142,10 +159,11 @@ Dashboard layout (7 Dec 2026, made readable for sharing): A ticker, B company,
 C deep dive done, D current price, E my buy price, F my strong-buy price,
 G signal, H price vs my buy price, I lowest fair value, then method values
 (J-P), context (Q-T), sort columns (U-V) and, for reference, Greenwald EPV
-and price / EPV (W-X, from 14 Dec 2026). Dashboard EUR is the same with the
+and price / EPV (W-X, from 14 Dec 2026), then the stressed buy price and
+price against it (Y-Z, from 15 Dec 2026). Dashboard EUR is the same with the
 IBKR listing in C, so everything from D shifts one column right (price E,
 buy F, strong buy G, signal H; rank V, sort W, euro price source X, EPV and
-price / EPV Y-Z). The filters span A:X and A:Z.
+price / EPV Y-Z, stress AA-AB). The filters span A:Z and A:AB.
 
 The Dashboard and Dashboard EUR are one table each (rows 6-32, one row per
 company, filter on row 5) so the user can sort and filter. Keep them flat: no
@@ -337,6 +355,7 @@ filings and the Intrinsiqq connector. Project skills in `.claude/skills/`:
 Engines and tools: `research/quality/quality_v2.py` (quality v2),
 `research/methods/forward_eps_methods.py` (forward-EPS methods and blend),
 `research/methods/epv_check.py` (Greenwald EPV reference columns),
+`research/methods/stress_check.py` (macro stress columns),
 `research/dcf/dcf_check.py` (a stock's three DCF rows; year-by-year growth
 and country risk), `research/banks/bank_equity_check.py` (Bank valuation
 tab), and
@@ -350,8 +369,9 @@ folders or `research/quality/data/` (excluded), never in the repo.
   stock at each snapshot (Log tab; June and December) and scores the
   methods against later prices (Stock, Outlook, Forecasts, Scorecard). Its
   Snapshot tab imports an analysis sheet by link and checks the column
-  positions (B4 must say OK). Columns A:T and W (Greenwald EPV) are pasted
-  as values; Log U:V fill themselves. Never edit old Log rows.
+  positions (B4 must say OK). Columns A:T, W (Greenwald EPV) and X:Y
+  (stressed buy price and stressed DCF, from 15 Dec 2026; Scorecard I scores
+  the stressed DCF) are pasted as values; Log U:V fill themselves. Never edit old Log rows.
 - "Feb 2027 - Stocks - Quality and Value check" is the copy for the next
   run. Make a method or layout change in both this workbook and the Feb
   copy, and in the tracker if it logs the change.
