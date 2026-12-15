@@ -77,8 +77,13 @@ if __name__ == '__main__':
     # further legal costs $10bn / $5bn / 0; Alphabet's own commitments a memo only.
     adopted = dict(G=157.976, claims={'Bear': 13.807 + 57.3 + 10, 'Base': 13.807 + 0.05 * 57.3 + 5,
                                       'Bull': 13.807})
+    then = value(**adopted)
+    show('Adopted 10-12 Dec (sheet 12 Dec at $264.80: 103.30 / 328.30 / 471.89 / 326.37)', then, before)
+    # 15 Dec 2026 (your choice: no leniency on backstops): partner backstops counted in full in every scenario.
+    adopted = dict(G=157.976, claims={'Bear': 13.807 + 57.3 + 10, 'Base': 13.807 + 57.3 + 5,
+                                      'Bull': 13.807 + 57.3})
     now = value(**adopted)
-    show('Adopted (sheet 12 Dec at $264.80: 103.30 / 328.30 / 471.89 / 326.37)', now, before)
+    show('Adopted 15 Dec, backstops in full (sheet: 103.31 / 323.99 / 467.39 / 322.87)', now, then)
     show(' NVDA-style package (own commitments as debt everywhere), not adopted',
          value(G=157.976, claims={k: 13.807 + 57.3 + 800.9 + 10 for k in W}), now)
     print('\nOne at a time, from before (every scenario)')
